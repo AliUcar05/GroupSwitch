@@ -1,0 +1,212 @@
+<div class="import-page">
+
+  <h1>Import Data</h1>
+  <p>Import students, user accounts, groups, activities and assignments from CSV files.</p>
+
+  <!-- Instructions -->
+  <div class="info-card">
+    <h3>Import Instructions</h3>
+
+    <p>Import your CSV files in the following order:</p>
+
+    <strong>
+      Students → User Accounts → Groups → Activities → Assignments → Student Courses
+    </strong>
+
+    <p>
+      Make sure your CSV files have the correct headers.
+      Invalid rows and duplicates will be displayed after importing.
+    </p>
+  </div>
+
+  <!-- Import Forms -->
+  <div class="import-grid">
+
+    @for (item of imports; track item.key) {
+
+    <div class="import-card">
+
+      <div class="card-header">
+        <h3>{{ item.title }}</h3>
+
+        @if (!item.endpoint) {
+        <span class="badge">Not Available</span>
+        }
+      </div>
+
+      <p>{{ item.description }}</p>
+
+      <form (ngSubmit)="importCsv(item.key)">
+
+        <label>Select CSV File</label>
+
+        <input type="file"
+               accept=".csv,text/csv"
+               (change)="onFileSelected($event, item.key)"
+               [disabled]="!item.endpoint || loadingType !== null" />
+
+        @if (files[item.key]) {
+        <p class="selected-file">
+          Selected: {{ files[item.key]?.name }}
+        </p>
+        }
+
+        <div class="buttons">
+
+          <button type="button"
+                  class="secondary-button"
+                  (click)="showFormat(item)">
+            CSV Format
+          </button>
+
+          <button type="submit"
+                  class="primary-button"
+                  [disabled]="!item.endpoint || !files[item.key] || loadingType !== null">
+
+            @if (loadingType === item.key) {
+            Importing...
+            } @else {
+            {{ item.title }}
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+    }
+
+  </div>
+
+  <!-- Popup -->
+  @if (showPopup) {
+
+  <div class="modal-overlay" (click)="closePopup()">
+
+    <div class="modal"
+         role="dialog"
+         aria-modal="true"
+         [attr.aria-label]="popupTitle"
+         (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h2>{{ popupTitle }}</h2>
+
+        <button class="close-button" (click)="closePopup()">
+          ×
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- CSV Format -->
+        @if (popupMode === 'format' && selectedImport) {
+
+        <p>Your CSV file must contain these columns:</p>
+
+        <h4>Required Headers</h4>
+
+        <pre class="code-box">{{ selectedImport.headers }}</pre>
+
+        <h4>Example CSV</h4>
+
+        <pre class="code-box">{{ selectedImport.example }}</pre>
+
+        <p class="help-text">
+          Use semicolons (;) to separate columns.
+          Do not change the column names.
+        </p>
+
+        <button class="primary-button"
+                (click)="downloadExample()">
+          Download Example CSV
+        </button>
+        }
+
+        <!-- Import Result -->
+        @if (popupMode === 'result') {
+
+        <div class="result-message"
+             [class.success]="popupSuccess"
+             [class.error]="!popupSuccess">
+
+          {{ popupMessage }}
+
+        </div>
+
+        @if (popupSuccess) {
+
+        <div class="result-stats">
+
+          <div class="stat">
+            <strong>{{ popupImportedCount }}</strong>
+            <span>Imported</span>
+          </div>
+
+          <div class="stat">
+            <strong>{{ popupErrors.length }}</strong>
+            <span>Errors</span>
+          </div>
+
+        </div>
+
+        }
+
+        <!-- Errors -->
+        @if (popupErrors.length > 0) {
+
+        <h3>Import Errors</h3>
+
+        <div class="errors-table">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Line</th>
+                <th>Error</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              @for (error of popupErrors; track $index) {
+
+              <tr>
+                <td>{{ error.line }}</td>
+                <td>{{ error.message }}</td>
+              </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        }
+
+        }
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button class="secondary-button"
+                (click)="closePopup()">
+          Close
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  }
+
+</div>

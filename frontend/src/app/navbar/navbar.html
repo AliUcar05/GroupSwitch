@@ -1,0 +1,44 @@
+<nav class="navbar">
+
+  <a class="navbar-title" routerLink="/home">GroupSwitch</a>
+
+  <div class="navbar-links">
+
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+
+    <a routerLink="/change-requests" routerLinkActive="active">Change Requests</a>
+
+    <a routerLink="/groups" routerLinkActive="active">{{ isCoordinator ? 'Groups' : 'My groups' }}</a>
+
+    <a routerLink="/hyperplanning" routerLinkActive="active">{{ isCoordinator ? 'Hyperplanning' : 'My schedule' }}</a>
+
+    @if (isCoordinator) {
+    <a routerLink="/students" routerLinkActive="active">Students</a>
+    <a routerLink="/data-import" routerLinkActive="active">Import Data</a>
+    }
+
+    @if (isStudent) {
+    <a routerLink="/my-courses" routerLinkActive="active">My Courses</a>
+    }
+
+    <a routerLink="/notifications" routerLinkActive="active" class="notifications-link">
+      Notifications
+
+      @if (notificationsClient.unreadCount > 0) {
+      <span class="notification-badge">{{ notificationsClient.unreadCount }}</span>
+      }
+    </a>
+
+  </div>
+
+  <div class="navbar-user">
+
+    <span>{{ username }} ({{ role }})</span>
+
+    <a routerLink="/change-password" routerLinkActive="active" class="change-password-link">Change Password</a>
+
+    <button class="logout-button" (click)="logout()">Log out</button>
+
+  </div>
+
+</nav>

@@ -1,0 +1,10 @@
+<div class="login-page">
+  <form class="form-group" (ngSubmit)="sendUser()">
+    <h1 class="title">Group switch</h1>
+    <h3 class="subtitle">Helb ilya prigogine</h3>
+    <input type="text" placeholder="Enter your username" name="username" [(ngModel)]="username" /><br /><br />
+    <input [type]="hide ? 'password' : 'text'" placeholder="Enter your password" name="password" [(ngModel)]="password">
+    <label class="show-password"><input type="checkbox" [checked]="!hide" (change)="showPassword()"> Show password</label><br /><br />
+    <input type="submit" value="Login" />
+  </form>
+</div>

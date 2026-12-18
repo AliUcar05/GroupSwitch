@@ -1,0 +1,456 @@
+.hyperplanning-page {
+  max-width: 1400px;
+  margin: auto;
+  padding: 30px;
+}
+
+.page-header, .card-header, .calendar-toolbar, .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.page-header {
+  margin-bottom: 25px;
+}
+
+  .page-header h1 {
+    color: var(--primary-color);
+    font-size: 30px;
+    margin: 0;
+  }
+
+  .page-header p {
+    color: #777;
+    margin: 8px 0 0;
+  }
+
+.card {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, .08);
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+  .card-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--primary-color);
+  }
+
+  .card-header span {
+    color: #777;
+    font-size: 14px;
+  }
+
+.sync-form, .schedule-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+  .form-field label {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary-color);
+  }
+
+  .form-field select, .form-field input {
+    background: var(--white);
+    color: #333;
+    min-width: 135px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+    .form-field select:focus, .form-field input:focus {
+      outline: none;
+      border-color: var(--secondary-color);
+    }
+
+.primary-button, .secondary-button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primary-button {
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+  .primary-button:hover:not(:disabled) {
+    background: var(--secondary-color);
+  }
+
+.secondary-button {
+  background: #eef1f4;
+  color: var(--primary-color);
+}
+
+  .secondary-button:hover:not(:disabled) {
+    background: #dfe6ec;
+  }
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.success-message, .error-message, .info-message {
+  margin: 15px 20px 20px;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.success-message {
+  background: #e5f5e9;
+  color: #26753b;
+}
+
+.error-message {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.info-message {
+  background: #eef4f8;
+  color: var(--primary-color);
+}
+
+.empty-message {
+  padding: 30px;
+  text-align: center;
+  color: #777;
+}
+
+/* JSON de synchronisation : petite zone avec scroll vertical et horizontal. */
+.status-container {
+  padding: 20px;
+}
+
+.status-scroll {
+  max-height: 250px;
+  overflow: auto;
+  background: #f5f7fa;
+  border: 1px solid #e5e8ec;
+  border-radius: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #b5c4cf #f5f7fa;
+}
+
+  .status-scroll pre {
+    margin: 0;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre;
+    color: #444;
+  }
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f5f7fa;
+}
+
+th {
+  text-align: left;
+  color: var(--primary-color);
+  font-size: 14px;
+  padding: 15px;
+}
+
+td {
+  color: #555;
+  padding: 15px;
+  border-top: 1px solid #eee;
+  font-size: 14px;
+}
+
+  td strong {
+    color: var(--primary-color);
+  }
+
+tbody tr:hover {
+  background: #fafbfc;
+}
+
+.pagination {
+  border-top: 1px solid #eee;
+  padding: 20px;
+  color: #777;
+  font-size: 14px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+  .pagination-controls span {
+    color: var(--primary-color);
+  }
+
+.calendar-toolbar {
+  padding: 20px;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.week-navigation, .view-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.week-label {
+  color: var(--primary-color);
+  font-size: 18px;
+}
+
+.view-buttons {
+  background: #eef1f4;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+  .view-buttons button {
+    padding: 10px 16px;
+    background: transparent;
+    color: #666;
+    border: 0;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+    .view-buttons button.active {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+/* Calendrier de 08h à 18h. */
+.calendar-scroll {
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 65px repeat(5, minmax(160px, 1fr));
+  min-width: 900px;
+  border: 1px solid #e5e8ec;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.calendar-header {
+  height: 55px;
+  box-sizing: border-box;
+  background: #f5f7fa;
+  border-bottom: 1px solid #e5e8ec;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+  .calendar-header strong {
+    font-size: 15px;
+    color: var(--primary-color);
+  }
+
+  .calendar-header span {
+    color: #777;
+    font-size: 12px;
+  }
+
+.time-column, .day-column {
+  border-right: 1px solid #e5e8ec;
+}
+
+  .day-column:last-child {
+    border-right: none;
+  }
+
+.time-ruler, .day-body {
+  position: relative;
+  background: var(--white);
+}
+
+.time-label {
+  position: absolute;
+  left: 5px;
+  font-size: 11px;
+  color: #777;
+  transform: translateY(-50%);
+}
+
+  .time-label:last-child {
+    transform: translateY(-100%);
+  }
+
+.hour-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e5e8ec;
+}
+
+/* Bloc bleu = séance d'un groupe. */
+.calendar-event {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px;
+  border-left: 4px solid var(--primary-color);
+  border-radius: 5px;
+  background: #e6f2f8;
+  color: var(--primary-color);
+  overflow: hidden;
+  z-index: 1;
+}
+
+  .calendar-event strong {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .calendar-event span {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .calendar-event small {
+    font-size: 10px;
+    color: #536876;
+  }
+
+  .calendar-event:hover {
+    background: #d8ebf5;
+    z-index: 5;
+  }
+
+  /* Bloc violet = séance commune à tous les groupes DU BLOC. */
+  .calendar-event.event-common {
+    background: #f2e9f7;
+    border-left-color: var(--secondary-color);
+    color: #703077;
+  }
+
+    .calendar-event.event-common small {
+      color: #8c5991;
+    }
+
+    .calendar-event.event-common:hover {
+      background: #e9d9f0;
+    }
+
+.common-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #f2e9f7;
+  color: var(--secondary-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Conflit : prioritaire sur le style violet. */
+.calendar-event.event-conflict,
+.calendar-event.event-common.event-conflict {
+  background: #ffebee;
+  border-left-color: #c62828;
+  color: #b71c1c;
+}
+
+  .calendar-event.event-conflict small {
+    color: #a34444;
+  }
+
+.calendar-note {
+  padding: 0 20px 20px;
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .hyperplanning-page {
+    padding: 15px;
+  }
+
+  .page-header, .calendar-toolbar, .pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sync-form, .schedule-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-field select, .form-field input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .week-navigation, .view-buttons {
+    justify-content: center;
+  }
+
+    .week-navigation button {
+      padding: 10px;
+      font-size: 12px;
+    }
+
+  .calendar-scroll {
+    padding: 10px;
+  }
+
+  .calendar-grid {
+    min-width: 850px;
+  }
+
+  .pagination-controls {
+    justify-content: space-between;
+  }
+
+  .status-scroll {
+    max-height: 220px;
+  }
+}

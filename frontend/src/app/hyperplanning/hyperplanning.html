@@ -1,0 +1,230 @@
+<div class="hyperplanning-page">
+  <header class="page-header">
+    <div>
+      <h1>{{ isCoordinator ? 'Hyperplanning' : 'My Schedule' }}</h1>
+      <p>{{ isCoordinator ? 'Manage course schedules and synchronization' : 'View your weekly course schedule' }}</p>
+    </div>
+    <button class="primary-button" (click)="loadSchedule()" [disabled]="loading">Refresh Schedule</button>
+  </header>
+
+  @if (isCoordinator) {
+  <section class="card">
+    <div class="card-header"><h2>Synchronize Hyperplanning</h2></div>
+    <div class="sync-form">
+      <div class="form-field">
+        <label for="syncBlock">Study Block</label>
+        <select id="syncBlock" name="promotion" [(ngModel)]="promotion">
+          <option value="IODA B1">IODA B1</option>
+          <option value="IODA B2">IODA B2</option>
+          <option value="IODA B3">IODA B3</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="fromWeek">From Week</label>
+        <input id="fromWeek" type="number" name="fromWeek" [(ngModel)]="fromWeek" min="1" max="14" />
+      </div>
+      <div class="form-field">
+        <label for="toWeek">To Week</label>
+        <input id="toWeek" type="number" name="toWeek" [(ngModel)]="toWeek" min="1" max="14" />
+      </div>
+      <button class="primary-button" (click)="synchronize()" [disabled]="synchronizing">
+        {{ synchronizing ? 'Starting...' : 'Synchronize' }}
+      </button>
+    </div>
+    @if (syncMessage) { <p class="success-message">{{ syncMessage }}</p> }
+    @if (syncError) { <p class="error-message">{{ syncError }}</p> }
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Synchronization Status</h2>
+      <button class="secondary-button" (click)="loadSyncInfo()">Refresh Status</button>
+    </div>
+    <div class="status-container">
+      @if (syncStatus) {
+      <div class="status-scroll" tabindex="0"><pre>{{ syncStatus | json }}</pre></div>
+      } @else {
+      <p class="empty-message">No synchronization status available.</p>
+      }
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Imported Weeks</h2>
+      <span>{{ syncHistory.length }} records</span>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>Promotion</th><th>Week</th><th>Events</th><th>Imported At</th></tr></thead>
+        <tbody>
+          @for (item of paginatedSyncHistory; track item.promotion + '-' + item.week + '-' + item.academicYear) {
+          <tr>
+            <td>{{ item.promotion }}</td>
+            <td>{{ item.week }}</td>
+            <td>{{ item.eventCount }}</td>
+            <td>{{ item.importedAtUtc | date:'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+          } @empty {
+          <tr><td colspan="4" class="empty-message">No imported weeks found.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <span>{{ syncHistory.length }} imported weeks</span>
+      <div class="pagination-controls">
+        <button class="secondary-button" (click)="previousSyncPage()" [disabled]="syncPageNumber === 1">← Previous</button>
+        <span>Page <strong>{{ syncPageNumber }}</strong> / <strong>{{ totalSyncPages }}</strong></span>
+        <button class="secondary-button" (click)="nextSyncPage()" [disabled]="syncPageNumber === totalSyncPages">Next →</button>
+      </div>
+    </div>
+  </section>
+  }
+
+  <section class="card schedule-card">
+    <div class="card-header">
+      <h2>{{ isCoordinator ? 'Course Schedule' : 'My Classes' }}</h2>
+      <span>{{ weekSessions.length }} sessions this week</span>
+    </div>
+
+    <div class="schedule-toolbar">
+      <div class="form-field">
+        <label for="studyBlock">Study Block</label>
+        <!-- Pas d'option All Study Blocks -->
+        <select id="studyBlock" name="selectedBlockId" [(ngModel)]="selectedBlockId" (ngModelChange)="onBlockChange()">
+          @for (block of availableBlocks; track block.id) {
+          <option [ngValue]="block.id">{{ block.name }}</option>
+          }
+        </select>
+      </div>
+
+      @if (isCoordinator) {
+      <div class="form-field">
+        <label for="group">Group</label>
+        <select id="group" name="selectedGroupId" [(ngModel)]="selectedGroupId" (ngModelChange)="onGroupChange()">
+          <option [ngValue]="0">All Groups (selected block)</option>
+          @for (group of availableGroups; track group.id) {
+          <option [ngValue]="group.id">{{ group.name }}</option>
+          }
+        </select>
+      </div>
+      <button class="secondary-button" (click)="clearFilters()">Clear Group</button>
+      }
+
+      <div class="form-field">
+        <label for="selectedDate">Go to Date</label>
+        <input id="selectedDate" type="date" name="selectedDate" [(ngModel)]="selectedDate" (change)="goToDate()" />
+      </div>
+    </div>
+
+    <div class="calendar-toolbar">
+      <div class="week-navigation">
+        <button class="secondary-button" (click)="previousWeek()">← Previous</button>
+        <button class="secondary-button" (click)="currentWeek()">Today</button>
+        <button class="secondary-button" (click)="nextWeek()">Next →</button>
+      </div>
+      <strong class="week-label">{{ weekLabel }}</strong>
+      <div class="view-buttons">
+        <button [class.active]="viewMode === 'timetable'" (click)="viewMode = 'timetable'">Timetable</button>
+        <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">List</button>
+      </div>
+    </div>
+
+    @if (loading) {
+    <p class="empty-message">Loading schedule...</p>
+    } @else if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+    } @else {
+    @if (viewMode === 'timetable') {
+    <div class="calendar-scroll">
+      <div class="calendar-grid">
+        <div class="time-column">
+          <div class="calendar-header">Time</div>
+          <div class="time-ruler" [style.height.px]="calendarHeight">
+            @for (hour of hours; track hour) {
+            <span class="time-label" [style.top.px]="(hour - startHour) * hourHeight">
+              {{ hour.toString().padStart(2, '0') }}:00
+            </span>
+            }
+          </div>
+        </div>
+
+        @for (day of weekDays; track day.key) {
+        <div class="day-column">
+          <div class="calendar-header">
+            <strong>{{ day.label }}</strong>
+            <span>{{ day.date | date:'dd/MM' }}</span>
+          </div>
+          <div class="day-body" [style.height.px]="calendarHeight">
+            @for (hour of hours; track hour) {
+            <div class="hour-line" [style.top.px]="(hour - startHour) * hourHeight"></div>
+            }
+            @for (event of getDaySessions(day.date); track event.id) {
+            <div class="calendar-event"
+                 [class.event-common]="isCommonSession(event)"
+                 [class.event-conflict]="event.conflict"
+                 [style.top.px]="event.top"
+                 [style.height.px]="event.height"
+                 [style.left.%]="event.left"
+                 [style.width.%]="event.width"
+                 [title]="getActivityName(event.activityId) + ' — ' + getSessionGroup(event)">
+              <strong>{{ getActivityName(event.activityId) }}</strong>
+              <span>{{ event.startTime | date:'HH:mm' }} - {{ event.endTime | date:'HH:mm' }}</span>
+              <small>{{ getSessionGroup(event) }}</small>
+              <small>{{ event.room || 'No room' }}</small>
+            </div>
+            }
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+    @if (weekSessions.length === 0) {
+    <p class="empty-message">No classes scheduled for this week.</p>
+    }
+    <p class="calendar-note">Monday–Friday, 08:00–18:00. Purple = common course (all groups in the selected study block). Other hours are available in List view.</p>
+    } @else {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Course</th><th>Study Block</th><th>Group</th><th>Time</th><th>Room</th></tr>
+        </thead>
+        <tbody>
+          @for (session of paginatedSessions; track session.id) {
+          <tr>
+            <td>{{ session.startTime | date:'dd/MM/yyyy' }}</td>
+            <td><strong>{{ getActivityName(session.activityId) }}</strong></td>
+            <td>{{ getBlockName(session.activityId) }}</td>
+            <td>
+              @if (isCommonSession(session)) {
+              <span class="common-badge">All Groups</span>
+              } @else {
+              {{ getSessionGroup(session) }}
+              }
+            </td>
+            <td>{{ session.startTime | date:'HH:mm' }} - {{ session.endTime | date:'HH:mm' }}</td>
+            <td>{{ session.room || '-' }}</td>
+          </tr>
+          } @empty {
+          <tr><td colspan="6" class="empty-message">No scheduled sessions found.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <span>{{ weekSessions.length }} sessions found</span>
+      <div class="pagination-controls">
+        <button class="secondary-button" (click)="previousPage()" [disabled]="pageNumber === 1">← Previous</button>
+        <span>Page <strong>{{ pageNumber }}</strong> / <strong>{{ totalPages }}</strong></span>
+        <button class="secondary-button" (click)="nextPage()" [disabled]="pageNumber === totalPages">Next →</button>
+      </div>
+    </div>
+    }
+
+    @if (isStudent && studentActivities.length === 0) {
+    <p class="info-message">You have no enrolled courses. Add your courses in My Courses.</p>
+    }
+    }
+  </section>
+</div>

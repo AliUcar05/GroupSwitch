@@ -1,0 +1,158 @@
+<main class="home-page">
+
+  <!-- Welcome -->
+  <section class="welcome-panel">
+    <div class="welcome-content">
+      <span class="eyebrow">{{ isCoordinator ? 'COORDINATOR DASHBOARD' : 'STUDENT DASHBOARD' }}</span>
+      <h1>Welcome back{{ username ? ', ' + username : '' }}!</h1>
+      <p>
+        @if (isCoordinator) {
+        Manage students, group assignments and change requests in one place.
+        } @else {
+        Keep track of your courses, groups and change requests.
+        }
+      </p>
+      <div class="welcome-actions">
+        <a class="button button-light" routerLink="/change-requests">Change Requests <span aria-hidden="true">→</span></a>
+        <a class="button button-outline" [routerLink]="isCoordinator ? '/students' : '/hyperplanning'">
+          {{ isCoordinator ? 'Manage Students' : 'My Schedule' }}
+        </a>
+      </div>
+    </div>
+    <div class="welcome-graphic" aria-hidden="true">
+      <div class="graphic-orbit orbit-one"></div>
+      <div class="graphic-orbit orbit-two"></div>
+      <div class="graphic-center">GS</div>
+      <div class="graphic-caption">GROUPSWITCH</div>
+    </div>
+  </section>
+
+  @if (warningMessage) {
+  <div class="dashboard-warning" role="status">
+    <span>{{ warningMessage }}</span>
+    <button type="button" (click)="loadDashboard()">Refresh</button>
+  </div>
+  }
+
+  <!-- Overview -->
+  <section class="overview-section" aria-labelledby="overview-title">
+    <div class="section-heading">
+      <div>
+        <span class="section-label">AT A GLANCE</span>
+        <h2 id="overview-title">Overview</h2>
+      </div>
+      <button class="refresh-button" type="button" (click)="loadDashboard()" [disabled]="loading">
+        {{ loading ? 'Loading...' : 'Refresh' }}
+      </button>
+    </div>
+
+    <div class="stats-grid">
+      @for (card of dashboardCards; track card.label) {
+      <a [class]="'stat-card accent-' + card.accent" [routerLink]="card.link">
+        <div class="stat-top">
+          <span class="stat-symbol">{{ card.symbol }}</span>
+          <span class="stat-arrow" aria-hidden="true">↗</span>
+        </div>
+        <span class="stat-value">{{ loading ? '…' : (card.value ?? '—') }}</span>
+        <h3>{{ card.label }}</h3>
+        <p>{{ card.description }}</p>
+      </a>
+      }
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section class="shortcuts-section" aria-labelledby="shortcuts-title">
+    <div class="section-heading">
+      <div>
+        <span class="section-label">YOUR WORKSPACE</span>
+        <h2 id="shortcuts-title">Quick access</h2>
+      </div>
+    </div>
+
+    <div class="shortcuts-grid">
+      @for (link of quickLinks; track link.link) {
+      <a class="shortcut-card" [routerLink]="link.link">
+        <span class="shortcut-symbol">{{ link.symbol }}</span>
+        <div class="shortcut-text">
+          <h3>{{ link.title }}</h3>
+          <p>{{ link.description }}</p>
+        </div>
+        <span class="shortcut-arrow" aria-hidden="true">→</span>
+      </a>
+      }
+    </div>
+  </section>
+
+  <!-- Activity and groups -->
+  <section class="details-grid" aria-label="Dashboard details">
+    <article class="detail-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Recent requests</h2>
+          <p>{{ isCoordinator ? 'Latest student requests' : 'Your latest group changes' }}</p>
+        </div>
+        <a routerLink="/change-requests">View all <span aria-hidden="true">→</span></a>
+      </div>
+
+      @if (loading) {
+      <p class="panel-empty">Loading requests...</p>
+      } @else if (requestCount === null) {
+      <p class="panel-empty">Requests are temporarily unavailable.</p>
+      } @else {
+      @for (request of recentRequests; track request.id) {
+      <div class="recent-row">
+        <div class="recent-content">
+          <strong>{{ isCoordinator ? getStudentName(request) : getBlockName(request.studyBlockId) }}</strong>
+          <span>{{ getGroupName(request.currentGroupId) }} → {{ getGroupName(request.desiredGroupId) }}</span>
+        </div>
+        <span [class]="'request-status ' + statusClass(request.status)">
+          {{ request.status }}
+        </span>
+      </div>
+      } @empty {
+      <p class="panel-empty">No change requests yet.</p>
+      }
+      }
+    </article>
+
+    <article class="detail-panel">
+      <div class="panel-header">
+        <div>
+          <h2>{{ isCoordinator ? 'Coordinator tools' : 'My current groups' }}</h2>
+          <p>{{ isCoordinator ? 'Everything you need to manage requests' : 'Your assignments across study blocks' }}</p>
+        </div>
+        <a routerLink="/groups">View groups <span aria-hidden="true">→</span></a>
+      </div>
+
+      @if (isCoordinator) {
+      <div class="info-tile">
+        <span class="info-tile-icon">01</span>
+        <div><strong>Review pending requests</strong><p>Check student reasons and timetable compatibility.</p></div>
+      </div>
+      <div class="info-tile">
+        <span class="info-tile-icon">02</span>
+        <div><strong>Find solutions</strong><p>Use Groq analysis and your C# business rules.</p></div>
+      </div>
+      <div class="info-tile">
+        <span class="info-tile-icon">03</span>
+        <div><strong>Keep schedules updated</strong><p>Synchronize Hyperplanning before validating changes.</p></div>
+      </div>
+      } @else if (loading) {
+      <p class="panel-empty">Loading your groups...</p>
+      } @else if (assignmentCount === null) {
+      <p class="panel-empty">Your assignments are temporarily unavailable.</p>
+      } @else {
+      @for (assignment of myAssignments; track assignment.id) {
+      <div class="my-group-row">
+        <span class="block-tag">{{ getBlockName(assignment.studyBlockId) }}</span>
+        <strong>{{ getGroupName(assignment.groupId) }}</strong>
+      </div>
+      } @empty {
+      <p class="panel-empty">You have no group assignments yet.</p>
+      }
+      }
+    </article>
+  </section>
+
+</main>

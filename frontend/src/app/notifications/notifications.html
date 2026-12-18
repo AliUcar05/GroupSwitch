@@ -1,0 +1,54 @@
+<div class="notifications-page">
+
+  <div class="notifications-header">
+    <div>
+      <h1>Notifications</h1>
+      <p>Stay updated on your change requests</p>
+    </div>
+
+    <span class="notification-count">
+      {{ notificationsClient.unreadCount }} unread
+    </span>
+  </div>
+
+  @if (!notificationsClient.connected) {
+  <div class="connection-warning">
+    Real-time connection unavailable.
+    <button (click)="reconnect()">Reconnect</button>
+  </div>
+  }
+
+  <div class="notifications-card">
+
+    <div class="list-header">
+      <h2>Recent Notifications</h2>
+      <span>{{ notificationsClient.notifications.length }} notifications</span>
+    </div>
+
+    <div class="notifications-list">
+
+      @for (notification of notificationsClient.notifications; track notification.id) {
+
+      <div class="notification-item" [class.unread]="!notification.isRead">
+
+        <div class="notification-info">
+          <h3>{{ notification.title }}</h3>
+          <p>{{ notification.message }}</p>
+          <small>{{ notification.createdAt | date:'dd/MM/yyyy HH:mm' }}</small>
+        </div>
+
+        @if (!notification.isRead) {
+        <button class="read-button" (click)="markAsRead(notification.id)">Mark as Read</button>
+        }
+
+      </div>
+
+      } @empty {
+      <p class="empty-list">No notifications yet.</p>
+      }
+
+    </div>
+
+  </div>
+
+</div>

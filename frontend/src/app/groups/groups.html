@@ -1,0 +1,539 @@
+<div class="groups-page">
+
+  <div class="groups-header">
+    <div>
+      <h1>Groups</h1>
+      <p>Study blocks, pedagogical groups and student assignments</p>
+    </div>
+
+    @if (isCoordinator) {
+    <div class="header-buttons">
+      <button class="add-button" (click)="showBlocksManager = true">Manage Blocks</button>
+      <button class="add-button" (click)="newGroup()">+ Group</button>
+      <button class="add-button" (click)="newAssignment()">+ Assignment</button>
+      <button class="distribution-button" (click)="openDistribution()">Generate Initial Assignments</button>
+    </div>
+    }
+  </div>
+
+  <!-- FILTER -->
+  <div class="groups-filter">
+    <label>Study Block</label>
+    <select name="selectedBlock" [(ngModel)]="selectedBlockId">
+      <option [ngValue]="0">All study blocks</option>
+      @for (block of studyBlocks; track block.id) {
+      <option [ngValue]="block.id">{{ block.name }}</option>
+      }
+    </select>
+  </div>
+
+  @if (isCoordinator && distributionSuccess) {
+  <div class="distribution-success" role="status">{{ distributionSuccess }}</div>
+  }
+
+  <!-- GROUPS LIST -->
+  @if (loading) {
+  <p>Loading groups...</p>
+  } @else if (errorMessage) {
+  <p>{{ errorMessage }}</p>
+  } @else {
+
+  <div class="groups-grid">
+
+    @for (group of filteredGroups; track group.id) {
+
+    <div class="group-card">
+
+      <div class="group-card-header">
+        <h2>{{ group.name }}</h2>
+        <span class="block-badge">{{ getBlockName(group.studyBlockId) }}</span>
+      </div>
+
+      <p>Capacity: {{ group.capacity }}</p>
+
+      <h3>Students</h3>
+
+      <!-- COORDINATOR -->
+      @if (isCoordinator) {
+
+      @if (membersAvailable) {
+
+      <p>{{ getGroupAssignments(group.id).length }} / {{ group.capacity }} students</p>
+
+      <ul class="members-list">
+        @for (assignment of getGroupAssignments(group.id); track assignment.id) {
+        <li>{{ getStudentName(assignment.studentId) }}</li>
+        } @empty {
+        <li>No students assigned</li>
+        }
+      </ul>
+
+      } @else {
+      <p>Student list unavailable.</p>
+      }
+
+      } @else {
+
+      <!-- STUDENT: only group counts, not personal information -->
+      @if (groupCounts[group.id] !== undefined) {
+      <p>{{ groupCounts[group.id] }} / {{ group.capacity }} students</p>
+      } @else {
+      <p>Student count unavailable.</p>
+      }
+
+      }
+
+      @if (isCoordinator) {
+      <button class="manage-button" (click)="manageGroup(group)">Manage Group</button>
+      }
+
+    </div>
+
+    } @empty {
+    <p>No groups found</p>
+    }
+
+  </div>
+  }
+
+  <!-- EXPORT GROUPS -->
+  @if (isCoordinator) {
+  <section class="groups-export">
+    <h2>Export Groups</h2>
+    <p>Download the student lists of a study block as CSV or PDF.</p>
+
+    <div class="groups-export-form">
+      <div class="groups-export-field">
+        <label for="exportBlock">Study Block</label>
+        <select id="exportBlock" [(ngModel)]="exportBlockId" (ngModelChange)="onExportBlockChange()">
+          @for (block of studyBlocks; track block.id) {
+          <option [ngValue]="block.id">{{ block.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="groups-export-field">
+        <label for="exportGroup">Group</label>
+        <select id="exportGroup" [(ngModel)]="exportGroupId">
+          <option [ngValue]="0">All Groups</option>
+          @for (group of exportAvailableGroups; track group.id) {
+          <option [ngValue]="group.id">{{ group.name }}</option>
+          }
+        </select>
+      </div>
+
+      <button type="button" class="add-button"
+              [disabled]="!exportBlockId || exporting" (click)="exportGroups('csv')">
+        {{ exporting ? 'Exporting...' : 'Export CSV' }}
+      </button>
+      <button type="button" class="add-button"
+              [disabled]="!exportBlockId || exporting" (click)="exportGroups('pdf')">
+        {{ exporting ? 'Exporting...' : 'Export PDF' }}
+      </button>
+    </div>
+
+    @if (exportError) {
+    <p class="groups-export-error">{{ exportError }}</p>
+    }
+  </section>
+  }
+
+  <!-- INITIAL DISTRIBUTION (coordinator only) -->
+  @if (isCoordinator && distributionOpen) {
+  <div class="modal-background">
+    <div class="group-modal distribution-modal" role="dialog" aria-modal="true"
+         aria-labelledby="distributionTitle">
+
+      <div class="distribution-modal-header">
+        <div>
+          <span class="distribution-eyebrow">GROUPSWITCH / INITIAL DISTRIBUTION</span>
+          <h2 id="distributionTitle">Generate Initial Assignments</h2>
+          <p class="distribution-help">
+            Automatically assign students enrolled in courses of the selected study block.
+            Existing assignments are preserved, including those from other blocks.
+          </p>
+        </div>
+        <button type="button" class="distribution-close" aria-label="Close distribution"
+                (click)="closeDistribution()"
+                [disabled]="distributionLoading || distributionApplying">
+          ✕
+        </button>
+      </div>
+
+      <div class="distribution-step">
+        <span class="distribution-step-number">1</span>
+        <div>
+          <h3>Choose a study block</h3>
+          <p>Select a block and preview the proposed assignment before saving.</p>
+        </div>
+      </div>
+
+      <div class="distribution-inputs">
+        <div class="distribution-input-field">
+          <label for="distributionBlock">Study Block</label>
+          <select id="distributionBlock" name="distributionBlock"
+                  [(ngModel)]="distributionBlockId"
+                  (ngModelChange)="onDistributionInputChange()"
+                  [disabled]="distributionLoading || distributionApplying">
+            @for (block of studyBlocks; track block.id) {
+            <option [ngValue]="block.id">{{ block.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="distribution-input-field distribution-seed-field">
+          <label for="distributionSeed">Random Seed</label>
+          <input id="distributionSeed" type="number" min="0" max="2147483647" step="1"
+                 name="distributionSeed" [(ngModel)]="distributionSeed"
+                 (ngModelChange)="onDistributionInputChange()"
+                 [disabled]="distributionLoading || distributionApplying" />
+          <small>Same data + same seed = same proposal.</small>
+        </div>
+        <button type="button" class="distribution-preview-button"
+                (click)="previewDistribution()"
+                [disabled]="!distributionValidInputs || distributionLoading || distributionApplying">
+          {{ distributionLoading ? 'Generating...' : 'Preview Distribution' }}
+        </button>
+      </div>
+
+      @if (distributionError) {
+      <div class="distribution-error" role="alert">{{ distributionError }}</div>
+      }
+
+      @if (distributionPreview; as plan) {
+      <div class="distribution-results">
+        <div class="distribution-step">
+          <span class="distribution-step-number">2</span>
+          <div>
+            <h3>Review the proposal · {{ plan.studyBlockName }}</h3>
+            <p>Preview only — no assignments have been saved yet.</p>
+          </div>
+        </div>
+
+        <div class="distribution-stats">
+          <div class="distribution-stat">
+            <span>Eligible students</span><strong>{{ plan.eligibleStudents }}</strong>
+          </div>
+          <div class="distribution-stat">
+            <span>Already assigned</span><strong>{{ plan.alreadyAssigned }}</strong>
+          </div>
+          <div class="distribution-stat distribution-stat-accent">
+            <span>New assignments</span><strong>{{ plan.toAssign }}</strong>
+          </div>
+        </div>
+
+        <div class="distribution-section-title">
+          <h4>Group capacities</h4>
+          <span>Before → After</span>
+        </div>
+        <div class="distribution-table-scroll">
+          <table class="distribution-table">
+            <thead>
+              <tr><th>Group</th><th>Before</th><th>After</th><th>Capacity</th></tr>
+            </thead>
+            <tbody>
+              @for (group of plan.groups; track group.groupId) {
+              <tr>
+                <td><strong>{{ group.groupName }}</strong></td>
+                <td>{{ group.before }}</td>
+                <td><span class="distribution-after">{{ group.after }}</span></td>
+                <td>{{ group.capacity }}</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="distribution-section-title">
+          <h4>Proposed student assignments</h4>
+          <span>{{ plan.placements.length }} students</span>
+        </div>
+        <div class="distribution-table-scroll distribution-placements">
+          <table class="distribution-table">
+            <thead><tr><th>Student</th><th>Assigned group</th></tr></thead>
+            <tbody>
+              @for (placement of plan.placements; track placement.studentId) {
+              <tr>
+                <td>{{ placement.studentName }}</td>
+                <td>{{ placement.groupName }}</td>
+              </tr>
+              } @empty {
+              <tr>
+                <td colspan="2" class="distribution-empty">
+                  All eligible students already have an assignment in this block.
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="distribution-note">
+          <strong>Before you confirm</strong>
+          <p>
+            The backend balances group sizes and virtual categories, subject to capacity.
+            Timetable compatibility is not checked by this distribution algorithm.
+            Confirmation rechecks the plan hash and rejects an outdated proposal.
+          </p>
+        </div>
+      </div>
+      }
+
+      <div class="form-actions distribution-footer">
+        <button type="button" class="cancel-button" (click)="closeDistribution()"
+                [disabled]="distributionLoading || distributionApplying">
+          Cancel
+        </button>
+        <button type="button" class="save-button" (click)="applyDistribution()"
+                [disabled]="!distributionPreview || distributionPreview.toAssign === 0 ||
+                    distributionLoading || distributionApplying">
+          {{ distributionApplying ? 'Saving assignments...' : 'Confirm Assignments' }}
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- MANAGE STUDY BLOCKS -->
+  @if (isCoordinator && showBlocksManager) {
+  <div class="modal-background">
+    <div class="group-modal">
+
+      <h2>Manage Study Blocks</h2>
+
+      <ul class="blocks-list">
+        @for (block of studyBlocks; track block.id) {
+        <li>
+          <span>{{ block.name }}</span>
+          <div>
+            <button class="edit-button" (click)="editStudyBlock(block)">Edit</button>
+            <button class="delete-button" (click)="deleteStudyBlock(block.id)">Delete</button>
+          </div>
+        </li>
+        } @empty {
+        <li>No study blocks found</li>
+        }
+      </ul>
+
+      @if (showBlockEditor) {
+      <form class="modal-form" (ngSubmit)="saveStudyBlock()">
+
+        <h3>{{ editingBlock ? 'Edit Study Block' : 'Add Study Block' }}</h3>
+
+        <label>Block Name</label>
+        <input type="text" placeholder="Example: IODA B1" name="blockName" [(ngModel)]="blockName" required />
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="showBlockEditor = false">Cancel</button>
+          <button type="submit" class="save-button">Save</button>
+        </div>
+
+      </form>
+      } @else {
+      <button class="add-button" (click)="newStudyBlock()">+ Add Study Block</button>
+      }
+
+      <div class="form-actions">
+        <button class="cancel-button" (click)="showBlocksManager = false">Close</button>
+      </div>
+
+    </div>
+  </div>
+  }
+
+  <!-- ADD GROUP -->
+  @if (isCoordinator && showGroupForm) {
+  <div class="modal-background">
+    <div class="group-modal">
+
+      <h2>Add Group</h2>
+
+      <form class="modal-form" (ngSubmit)="addGroup()">
+
+        <label>Group Name</label>
+        <input type="text" placeholder="Example: IODA B1 - G1" name="groupName" [(ngModel)]="groupName" required />
+
+        <label>Capacity</label>
+        <input type="number" name="groupCapacity" [(ngModel)]="groupCapacity" min="1" required />
+
+        <label>Study Block</label>
+        <select name="groupBlockId" [(ngModel)]="groupBlockId" required>
+          <option [ngValue]="0" disabled>Select a study block</option>
+          @for (block of studyBlocks; track block.id) {
+          <option [ngValue]="block.id">{{ block.name }}</option>
+          }
+        </select>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="showGroupForm = false">Cancel</button>
+          <button type="submit" class="save-button">Create Group</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+  }
+
+  <!-- MANAGE GROUP -->
+  @if (isCoordinator && managingGroup) {
+  <div class="modal-background">
+    <div class="group-modal wide-modal">
+
+      <h2>Manage Group</h2>
+
+      <form class="modal-form" (ngSubmit)="updateGroup()">
+
+        <h3>Group Information</h3>
+
+        <label>Group Name</label>
+        <input type="text" name="editGroupName" [(ngModel)]="groupName" required />
+
+        <label>Capacity</label>
+        <input type="number" name="editCapacity" [(ngModel)]="groupCapacity" min="1" required />
+
+        <label>Study Block</label>
+        <select name="editBlockId" [(ngModel)]="groupBlockId" required>
+          @for (block of studyBlocks; track block.id) {
+          <option [ngValue]="block.id">{{ block.name }}</option>
+          }
+        </select>
+
+        <div class="form-actions">
+          <button type="button" class="delete-button" (click)="deleteGroup(managingGroup.id)">Delete Group</button>
+          <button type="submit" class="save-button">Save Changes</button>
+        </div>
+
+      </form>
+
+      <hr />
+
+      <!-- STUDENT ASSIGNMENTS -->
+      <div class="assignments-header">
+        <h3>Student Assignments</h3>
+
+        @if (membersAvailable) {
+        <span>{{ getFilteredGroupAssignments(managingGroup.id).length }} / {{ getGroupAssignments(managingGroup.id).length }} students</span>
+        }
+      </div>
+
+      @if (membersAvailable) {
+
+      <!-- SEARCH -->
+      <div class="assignment-search">
+        <input type="search" placeholder="Search by name or student number..." name="searchAssignment" [(ngModel)]="searchAssignment" />
+      </div>
+
+      <!-- FILTERED ASSIGNMENTS -->
+      <ul class="blocks-list">
+        @for (assignment of getFilteredGroupAssignments(managingGroup.id); track assignment.id) {
+        <li>
+          <span>{{ getStudentName(assignment.studentId) }}</span>
+          <div>
+            <button class="edit-button" (click)="moveStudent(assignment)">Move</button>
+            <button class="delete-button" (click)="deleteAssignment(assignment.id)">Remove</button>
+          </div>
+        </li>
+        } @empty {
+        <li>No matching students found</li>
+        }
+      </ul>
+
+      } @else {
+      <p>Assignments unavailable.</p>
+      }
+
+      <div class="form-actions">
+        <button class="cancel-button" (click)="managingGroup = null">Close</button>
+      </div>
+
+    </div>
+  </div>
+  }
+
+  <!-- ADD ASSIGNMENT -->
+  @if (isCoordinator && showAssignmentForm) {
+  <div class="modal-background">
+    <div class="group-modal">
+
+      <h2>Assign Student</h2>
+
+      <form class="modal-form" (ngSubmit)="addAssignment()">
+
+        <label>Student</label>
+        <select name="assignmentStudentId" [(ngModel)]="assignmentStudentId" required>
+          <option [ngValue]="0" disabled>Select a student</option>
+          @for (student of students; track student.id) {
+          <option [ngValue]="student.id">{{ student.firstName }} {{ student.lastName }} - {{ student.studentNumber }}</option>
+          }
+        </select>
+
+        <label>Study Block</label>
+        <select name="assignmentBlockId" [(ngModel)]="assignmentBlockId" (ngModelChange)="assignmentGroupId = 0" required>
+          <option [ngValue]="0" disabled>Select a study block</option>
+          @for (block of studyBlocks; track block.id) {
+          <option [ngValue]="block.id">{{ block.name }}</option>
+          }
+        </select>
+
+        <label>Group</label>
+        <select name="assignmentGroupId" [(ngModel)]="assignmentGroupId" [disabled]="assignmentBlockId === 0" required>
+          <option [ngValue]="0" disabled>Select a group</option>
+          @for (group of availableGroups; track group.id) {
+          <option [ngValue]="group.id">{{ group.name }} - {{ getGroupAssignments(group.id).length }}/{{ group.capacity }}</option>
+          }
+        </select>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="showAssignmentForm = false">Cancel</button>
+          <button type="submit" class="save-button">Assign</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+  }
+
+  <!-- MOVE STUDENT -->
+  @if (isCoordinator && movingAssignment) {
+  <div class="modal-background">
+    <div class="group-modal">
+
+      <h2>Move Student</h2>
+
+      <p><strong>Student:</strong> {{ getStudentName(movingAssignment.studentId) }}</p>
+      <p><strong>Current Group:</strong> {{ getGroupName(movingAssignment.groupId) }}</p>
+      <p><strong>Study Block:</strong> {{ getBlockName(movingAssignment.studyBlockId) }}</p>
+
+      <form class="modal-form" (ngSubmit)="updateAssignment()">
+
+        <label>New Group</label>
+        <select name="newGroupId" [(ngModel)]="newGroupId" (ngModelChange)="moveError = ''" required>
+          <option [ngValue]="0" disabled>Select a group</option>
+          @for (group of moveAvailableGroups; track group.id) {
+          <option [ngValue]="group.id">{{ group.name }} - {{ getGroupAssignments(group.id).length }}/{{ group.capacity }}</option>
+          }
+        </select>
+
+        @if (moveError) {
+        <div class="move-error" role="alert">
+          <strong>Move blocked</strong>
+          <p>{{ moveError }}</p>
+          <small>Check the imported Hyperplanning weeks and the student's courses. If an A/B subgroup is involved, GroupSwitch cannot determine it automatically. The move has not been confirmed.</small>
+        </div>
+        }
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="movingAssignment = null" [disabled]="isMoving">Cancel</button>
+          <button type="submit" class="save-button" [disabled]="isMoving || newGroupId === 0">
+            {{ isMoving ? 'Checking timetable...' : 'Confirm Move' }}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+  }
+
+</div>

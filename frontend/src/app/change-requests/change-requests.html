@@ -1,0 +1,1231 @@
+<div class="requests-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Change Requests</h1>
+      <p>Manage pedagogical group changes</p>
+    </div>
+
+    @if (isStudent) {
+    <button class="primary-button" (click)="openForm()">
+      + New Request
+    </button>
+    }
+  </div>
+
+  @if (loading) {
+
+  <div class="card">
+    <p class="empty-message">Loading requests...</p>
+  </div>
+
+  } @else if (errorMessage) {
+
+  <div class="card">
+    <p class="error-message">{{ errorMessage }}</p>
+  </div>
+
+  } @else {
+
+  <!-- STUDENT -->
+  @if (isStudent) {
+
+  <div class="card">
+
+    <div class="card-header">
+      <h2>My Requests</h2>
+      <span>{{ requests.length }} requests</span>
+    </div>
+
+    <div class="search-container">
+      <input type="search"
+             name="searchRequest"
+             placeholder="Search your requests..."
+             [(ngModel)]="searchRequest"
+             (ngModelChange)="currentPage = 1" />
+    </div>
+
+    @for (request of paginatedRequests; track request.id) {
+
+    <div class="request-item">
+
+      <div class="request-info">
+
+        <h3>{{ getBlockName(request.studyBlockId) }}</h3>
+
+        <p class="group-change">
+          {{ getGroupName(request.currentGroupId) }}
+          →
+          {{ getGroupName(request.desiredGroupId) }}
+        </p>
+
+        <p>
+          <strong>Reason:</strong>
+          {{ request.reason }}
+        </p>
+
+      </div>
+
+      <!-- STUDENT STATUS -->
+      <span class="status-badge"
+            [class.pending]="request.status === 'Pending'"
+            [class.accepted]="request.status === 'Accepted'"
+            [class.rejected]="request.status === 'Rejected' || request.status === 'Refused'"
+            [style.background-color]="
+                request.status === 'Rejected' || request.status === 'Refused'
+                  ? '#fee2e2'
+                  : request.status === 'Accepted'
+                    ? '#dcfce7'
+                    : request.status === 'Pending'
+                      ? '#ffedd5'
+                      : '#edf0f3'
+              "
+            [style.color]="
+                request.status === 'Rejected' || request.status === 'Refused'
+                  ? '#991b1b'
+                  : request.status === 'Accepted'
+                    ? '#166534'
+                    : request.status === 'Pending'
+                      ? '#9a3412'
+                      : '#475569'
+              ">
+        {{ request.status }}
+      </span>
+
+    </div>
+
+    } @empty {
+
+    <p class="empty-message">
+      No requests found.
+    </p>
+
+    }
+
+    @if (filteredRequests.length > 0) {
+
+    <div class="pagination">
+
+      <span class="pagination-info">
+        {{ filteredRequests.length }} requests found
+      </span>
+
+      <div class="pagination-buttons">
+
+        <button (click)="previousPage()"
+                [disabled]="pageNumber === 1">
+          Previous
+        </button>
+
+        <span>
+          Page {{ pageNumber }} / {{ totalPages }}
+        </span>
+
+        <button (click)="nextPage()"
+                [disabled]="pageNumber === totalPages">
+          Next
+        </button>
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+
+  }
+
+  <!-- COORDINATOR -->
+  @if (isCoordinator) {
+
+  <div class="tabs">
+
+    <button [class.active]="activeTab === 'pending'"
+            (click)="openTab('pending')">
+      Pending Requests ({{ pendingRequests.length }})
+    </button>
+
+    <button [class.active]="activeTab === 'two'"
+            (click)="openTab('two')">
+      2-Student Exchanges
+    </button>
+
+    <button [class.active]="activeTab === 'three'"
+            (click)="openTab('three')">
+      3+ Student Exchanges
+    </button>
+
+    <button [class.active]="activeTab === 'history'"
+            (click)="openTab('history')">
+      History
+    </button>
+
+  </div>
+
+  <!-- PENDING REQUESTS -->
+  @if (activeTab === 'pending') {
+
+  <div class="card">
+
+    <div class="card-header">
+      <h2>Pending Requests</h2>
+      <span>{{ pendingRequests.length }} pending</span>
+    </div>
+
+    <div class="search-container">
+
+      <input type="search"
+             name="searchRequest"
+             placeholder="Search by student, group, block or reason..."
+             [(ngModel)]="searchRequest"
+             (ngModelChange)="currentPage = 1" />
+
+    </div>
+
+    @for (request of paginatedRequests; track request.id) {
+
+    <div class="request-item">
+
+      <div class="request-info">
+
+        <h3>{{ getStudentName(request) }}</h3>
+
+        <p>
+          {{ getBlockName(request.studyBlockId) }}
+        </p>
+
+        <p class="group-change">
+          {{ getGroupName(request.currentGroupId) }}
+          →
+          {{ getGroupName(request.desiredGroupId) }}
+        </p>
+
+        <p>
+          <strong>Reason:</strong>
+          {{ request.reason }}
+        </p>
+
+      </div>
+
+      <div class="request-actions">
+
+        <button class="primary-button"
+                (click)="reviewRequest(request)">
+          Review
+        </button>
+
+        <button class="danger-button"
+                (click)="rejectRequest(request.id)"
+                [disabled]="saving">
+          Reject
+        </button>
+
+      </div>
+
+    </div>
+
+    } @empty {
+
+    <p class="empty-message">
+      No pending requests found.
+    </p>
+
+    }
+
+    @if (filteredRequests.length > 0) {
+
+    <div class="pagination">
+
+      <span class="pagination-info">
+        {{ filteredRequests.length }} requests found
+      </span>
+
+      <div class="pagination-buttons">
+
+        <button (click)="previousPage()"
+                [disabled]="pageNumber === 1">
+          Previous
+        </button>
+
+        <span>
+          Page {{ pageNumber }} / {{ totalPages }}
+        </span>
+
+        <button (click)="nextPage()"
+                [disabled]="pageNumber === totalPages">
+          Next
+        </button>
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+
+  }
+
+  <!-- TWO-STUDENT EXCHANGES -->
+  @if (activeTab === 'two') {
+
+  <div class="card">
+
+    <div class="card-header">
+      <h2>2-Student Exchanges</h2>
+      <span>{{ twoStudentCycles.length }} exchanges</span>
+    </div>
+
+    <div class="block-filter">
+
+      <label>Study Block</label>
+
+      <select name="blockTwo"
+              [(ngModel)]="selectedBlockId"
+              (ngModelChange)="loadCycles()">
+
+        @for (block of studyBlocks; track block.id) {
+
+        <option [ngValue]="block.id">
+          {{ block.name }}
+        </option>
+
+        }
+
+      </select>
+
+    </div>
+
+    @if (cycleError) {
+
+    <p class="error-message">
+      {{ cycleError }}
+    </p>
+
+    } @else {
+
+    @for (cycle of twoStudentCycles; track $index) {
+
+    <div class="exchange-item">
+
+      <h3>Exchange between 2 students</h3>
+
+      @for (requestId of cycle.requestIds; track requestId) {
+
+      <p>
+        {{ getRequestDescription(requestId) }}
+      </p>
+
+      }
+
+      <button class="primary-button"
+              (click)="selectedCycle = cycle">
+        Review Exchange
+      </button>
+
+    </div>
+
+    } @empty {
+
+    <p class="empty-message">
+      No 2-student exchanges found.
+    </p>
+
+    }
+
+    }
+
+  </div>
+
+  }
+
+  <!-- THREE-STUDENT EXCHANGES -->
+  @if (activeTab === 'three') {
+
+  <div class="card">
+
+    <div class="card-header">
+
+      <h2>3+ Student Exchanges</h2>
+
+      <span>
+        {{ threeStudentCycles.length }} exchanges
+      </span>
+
+    </div>
+
+    <div class="block-filter">
+
+      <label>Study Block</label>
+
+      <select name="blockThree"
+              [(ngModel)]="selectedBlockId"
+              (ngModelChange)="loadCycles()">
+
+        @for (block of studyBlocks; track block.id) {
+
+        <option [ngValue]="block.id">
+          {{ block.name }}
+        </option>
+
+        }
+
+      </select>
+
+    </div>
+
+    @if (cycleError) {
+
+    <p class="error-message">
+      {{ cycleError }}
+    </p>
+
+    } @else {
+
+    @for (cycle of threeStudentCycles; track $index) {
+
+    <div class="exchange-item">
+
+      <h3>
+        Exchange between {{ cycle.requestIds.length }} students
+      </h3>
+
+      @for (requestId of cycle.requestIds; track requestId) {
+
+      <p>
+        {{ getRequestDescription(requestId) }}
+      </p>
+
+      }
+
+      <button class="primary-button"
+              (click)="selectedCycle = cycle">
+        Review Exchange
+      </button>
+
+    </div>
+
+    } @empty {
+
+    <p class="empty-message">
+      No 3+ student exchanges found.
+    </p>
+
+    }
+
+    }
+
+  </div>
+
+  }
+
+  <!-- HISTORY -->
+  @if (activeTab === 'history') {
+
+  <div class="card">
+
+    <div class="card-header">
+      <h2>Request History</h2>
+      <span>{{ historyRequests.length }} requests</span>
+    </div>
+
+    <div class="search-container">
+
+      <input type="search"
+             name="searchRequest"
+             placeholder="Search request history..."
+             [(ngModel)]="searchRequest"
+             (ngModelChange)="currentPage = 1" />
+
+    </div>
+
+    @for (request of paginatedRequests; track request.id) {
+
+    <div class="request-item">
+
+      <div class="request-info">
+
+        <h3>{{ getStudentName(request) }}</h3>
+
+        <p>
+          {{ getBlockName(request.studyBlockId) }}
+        </p>
+
+        <p class="group-change">
+          {{ getGroupName(request.currentGroupId) }}
+          →
+          {{ getGroupName(request.desiredGroupId) }}
+        </p>
+
+        <p>
+          <strong>Reason:</strong>
+          {{ request.reason }}
+        </p>
+
+      </div>
+
+      <!-- COORDINATOR HISTORY STATUS -->
+      <span class="status-badge"
+            [class.pending]="request.status === 'Pending'"
+            [class.accepted]="request.status === 'Accepted'"
+            [class.rejected]="request.status === 'Rejected' || request.status === 'Refused'"
+            [style.background-color]="
+                  request.status === 'Rejected' || request.status === 'Refused'
+                    ? '#fee2e2'
+                    : request.status === 'Accepted'
+                      ? '#dcfce7'
+                      : request.status === 'Pending'
+                        ? '#ffedd5'
+                        : '#edf0f3'
+                "
+            [style.color]="
+                  request.status === 'Rejected' || request.status === 'Refused'
+                    ? '#991b1b'
+                    : request.status === 'Accepted'
+                      ? '#166534'
+                      : request.status === 'Pending'
+                        ? '#9a3412'
+                        : '#475569'
+                ">
+        {{ request.status }}
+      </span>
+
+    </div>
+
+    } @empty {
+
+    <p class="empty-message">
+      No request history found.
+    </p>
+
+    }
+
+    @if (filteredRequests.length > 0) {
+
+    <div class="pagination">
+
+      <span class="pagination-info">
+        {{ filteredRequests.length }} requests found
+      </span>
+
+      <div class="pagination-buttons">
+
+        <button (click)="previousPage()"
+                [disabled]="pageNumber === 1">
+          Previous
+        </button>
+
+        <span>
+          Page {{ pageNumber }} / {{ totalPages }}
+        </span>
+
+        <button (click)="nextPage()"
+                [disabled]="pageNumber === totalPages">
+          Next
+        </button>
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+
+  }
+
+  }
+
+  }
+
+  <!-- STUDENT - NEW REQUEST -->
+  @if (showForm && isStudent) {
+
+  <div class="modal-background">
+
+    <div class="modal">
+
+      <h2>New Change Request</h2>
+
+      <p>
+        Select your current assignment and the desired group.
+      </p>
+
+      <form (ngSubmit)="createRequest()">
+
+        <label>Current Assignment</label>
+
+        <select name="assignment"
+                [(ngModel)]="selectedAssignmentId"
+                (ngModelChange)="selectedGroupId = 0"
+                required>
+
+          <option [ngValue]="0" disabled>
+            Select your assignment
+          </option>
+
+          @for (assignment of assignments; track assignment.id) {
+
+          <option [ngValue]="assignment.id"
+                  [disabled]="hasPendingRequest(assignment.id)">
+            {{ getGroupName(assignment.groupId) }}
+          </option>
+
+          }
+
+        </select>
+
+        <label>Desired Group</label>
+
+        <select name="desiredGroup"
+                [(ngModel)]="selectedGroupId"
+                [disabled]="!selectedAssignmentId"
+                required>
+
+          <option [ngValue]="0" disabled>
+            Select a group
+          </option>
+
+          @for (group of availableGroups; track group.id) {
+
+          <option [ngValue]="group.id">
+            {{ group.name }}
+          </option>
+
+          }
+
+        </select>
+
+        <label>Reason</label>
+
+        <textarea name="reason"
+                  rows="4"
+                  [(ngModel)]="reason"
+                  placeholder="Explain why you want to change your group..."
+                  required></textarea>
+
+        <div class="form-actions">
+
+          <button type="button"
+                  class="secondary-button"
+                  (click)="showForm = false">
+            Cancel
+          </button>
+
+          <button type="submit"
+                  class="primary-button"
+                  [disabled]="saving || !selectedAssignmentId || !selectedGroupId || !reason.trim()">
+            Send Request
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  }
+
+  <!-- COORDINATOR - REVIEW REQUEST -->
+  @if (reviewingRequest; as request) {
+
+  <div class="modal-background">
+
+    <div class="modal">
+
+      <h2>Review Change Request</h2>
+
+      <div class="review-details">
+
+        <p>
+          <strong>Student:</strong>
+          {{ getStudentName(request) }}
+        </p>
+
+        <p>
+          <strong>Study Block:</strong>
+          {{ getBlockName(request.studyBlockId) }}
+        </p>
+
+        <p>
+          <strong>Current Group:</strong>
+          {{ getGroupName(request.currentGroupId) }}
+        </p>
+
+        <p>
+          <strong>Desired Group:</strong>
+          {{ getGroupName(request.desiredGroupId) }}
+        </p>
+
+        <p>
+          <strong>Reason:</strong>
+          {{ request.reason }}
+        </p>
+
+      </div>
+
+      <!-- AI DECISION SUPPORT -->
+      <section class="ai-review-section"
+               aria-label="AI decision support">
+
+        <div class="ai-section-header">
+
+          <div>
+
+            <h3>AI Decision Support</h3>
+
+            <p>
+              Groq analyzes the reason.
+              Group and timetable checks are performed by the C# backend.
+            </p>
+
+          </div>
+
+          <span class="ai-review-tag">
+            Coordinator only
+          </span>
+
+        </div>
+
+        <div class="ai-button-row">
+
+          <button type="button"
+                  class="secondary-button"
+                  (click)="analyzeRequest()"
+                  [disabled]="aiLoading || solutionsLoading || saving">
+            {{ aiLoading ? 'Analyzing...' : 'Analyze Request' }}
+          </button>
+
+          <button type="button"
+                  class="primary-button"
+                  (click)="findSolutions()"
+                  [disabled]="solutionsLoading || aiLoading || saving">
+            {{ solutionsLoading ? 'Searching...' : 'Find Solutions' }}
+          </button>
+
+        </div>
+
+        @if (aiError) {
+
+        <p class="ai-alert ai-alert-error" role="alert">
+          {{ aiError }}
+        </p>
+
+        }
+
+        @if (solutionsError) {
+
+        <p class="ai-alert ai-alert-error" role="alert">
+          {{ solutionsError }}
+        </p>
+
+        }
+
+        <!-- AI ANALYSIS -->
+        @if (aiAnalysis; as analysis) {
+
+        <div class="ai-panel">
+
+          <h4>AI Analysis</h4>
+
+          <p class="ai-summary">
+            {{ analysis.summary }}
+          </p>
+
+          <div class="ai-field">
+
+            <strong>Preferences</strong>
+
+            @for (preference of analysis.preferences; track $index) {
+
+            <span class="ai-chip ai-chip-soft">
+              {{ preference }}
+            </span>
+
+            } @empty {
+
+            <span class="ai-muted">
+              None identified
+            </span>
+
+            }
+
+          </div>
+
+          <div class="ai-field">
+
+            <strong>Hard Constraints</strong>
+
+            @for (constraint of analysis.hardConstraints; track $index) {
+
+            <span class="ai-chip ai-chip-hard">
+              {{ constraint }}
+            </span>
+
+            } @empty {
+
+            <span class="ai-muted">
+              None identified
+            </span>
+
+            }
+
+          </div>
+
+          <div class="ai-field">
+
+            <strong>Courses Mentioned</strong>
+
+            @for (course of analysis.mentionedActivities; track $index) {
+
+            <span class="ai-chip">
+              {{ course }}
+            </span>
+
+            } @empty {
+
+            <span class="ai-muted">
+              None
+            </span>
+
+            }
+
+          </div>
+
+          @if (analysis.requiredActivities.length > 0) {
+
+          <div class="ai-field">
+
+            <strong>
+              Required Courses (student statements)
+            </strong>
+
+            @for (course of analysis.requiredActivities; track $index) {
+
+            <span class="ai-chip">
+              {{ course }}
+            </span>
+
+            }
+
+          </div>
+
+          }
+
+          @if (analysis.timePreferences.length > 0) {
+
+          <div class="ai-field">
+
+            <strong>Time Preferences</strong>
+
+            @for (slot of analysis.timePreferences; track $index) {
+
+            <span class="ai-chip ai-chip-soft">
+              {{ slot.kind }}:
+              {{ slot.day }}
+              {{ slot.startTime }}–{{ slot.endTime }}
+
+              @if (slot.mandatory) {
+              (mandatory)
+              }
+
+            </span>
+
+            }
+
+          </div>
+
+          }
+
+          <div class="ai-field">
+
+            <strong>Uncertainties</strong>
+
+            @for (uncertainty of analysis.uncertainties; track $index) {
+
+            <span class="ai-chip ai-chip-warning">
+              {{ uncertainty }}
+            </span>
+
+            } @empty {
+
+            <span class="ai-muted">
+              None reported
+            </span>
+
+            }
+
+          </div>
+
+        </div>
+
+        }
+
+        <!-- PROPOSED SOLUTIONS -->
+        @if (solutionResult; as result) {
+
+        <div class="ai-panel">
+
+          <h4>Proposed Solutions</h4>
+
+          @if (!result.aiAvailable) {
+
+          <p class="ai-alert ai-alert-warning">
+            Groq was unavailable.
+            Business checks ran without AI analysis.
+          </p>
+
+          }
+
+          @if (result.aiWarning) {
+
+          <p class="ai-alert ai-alert-warning">
+            {{ result.aiWarning }}
+          </p>
+
+          }
+
+          <p class="ai-muted">
+            {{ result.groups.length }} groups examined
+            ·
+            {{ result.exchanges.length }} exchange proposals
+          </p>
+
+          @for (group of result.groups; track group.groupId) {
+
+          <article class="ai-group-card">
+
+            <div class="ai-group-heading">
+
+              <strong>
+                {{ group.groupName }}
+              </strong>
+
+              @if (group.requestedGroup) {
+
+              <span class="ai-requested">
+                Requested group
+              </span>
+
+              } @else {
+
+              <span class="ai-muted">
+                Alternative
+              </span>
+
+              }
+
+            </div>
+
+            <div class="ai-metrics">
+
+              <span>
+                <strong>Capacity:</strong>
+                {{ group.studentsCount }}/{{ group.capacity }}
+              </span>
+
+              <span>
+                <strong>Space:</strong>
+                {{ group.hasSpace ? 'Available' : 'Full' }}
+              </span>
+
+              <span>
+                <strong>Timetable:</strong>
+                {{ getAiTimetableStatus(group.timetableStatus) }}
+              </span>
+
+              <span>
+                <strong>Soft preference violations:</strong>
+                {{
+                        getAiTimetableStatus(group.timetableStatus) === 'Compatible'
+                          ? group.softPreferenceViolations
+                          : 'Not evaluated'
+                }}
+              </span>
+
+            </div>
+
+            <p class="ai-result-status"
+               [class.ai-result-good]="group.technicallyPossible"
+               [class.ai-result-warning]="!group.technicallyPossible">
+              {{ getGroupDecision(group) }}
+            </p>
+
+            <p class="ai-muted">
+              {{ group.timetableReason }}
+            </p>
+
+            @if (group.warnings.length > 0) {
+
+            <div class="ai-warnings">
+
+              <strong>Points to review</strong>
+
+              <ul>
+
+                @for (warning of group.warnings; track $index) {
+
+                <li>
+                  {{ warning }}
+                </li>
+
+                }
+
+              </ul>
+
+            </div>
+
+            }
+
+          </article>
+
+          } @empty {
+
+          <p class="ai-muted">
+            No alternative groups found in this study block.
+          </p>
+
+          }
+
+          <h4>Possible Exchanges</h4>
+
+          @for (exchange of result.exchanges; track $index) {
+
+          <div class="ai-exchange-card">
+
+            <p>
+
+              <strong>Requests involved:</strong>
+
+              @for (requestId of exchange.requestIds; track requestId) {
+
+              <span class="ai-chip">
+                #{{ requestId }}
+              </span>
+
+              }
+
+            </p>
+
+            <p>
+              <strong>Timetables:</strong>
+              {{
+                      exchange.timetablesCompatible
+                        ? 'Checked as compatible'
+                        : 'Not fully validated'
+              }}
+            </p>
+
+            @for (warning of exchange.warnings; track $index) {
+
+            <p class="ai-muted">
+              {{ warning }}
+            </p>
+
+            }
+
+            <p class="ai-muted">
+              Use the existing Exchanges tab to review
+              and apply any exchange.
+            </p>
+
+          </div>
+
+          } @empty {
+
+          <p class="ai-muted">
+            No pending exchange cycles involving this request.
+          </p>
+
+          }
+
+          <p class="ai-alert ai-alert-warning">
+
+            These are suggestions, not approvals.
+
+            Missing timetable data or unclear mandatory requirements
+            must be reviewed by the coordinator.
+
+            Accept/Reject uses the existing backend validation.
+
+          </p>
+
+        </div>
+
+        }
+
+      </section>
+
+      <!-- TIMETABLE VERIFICATION -->
+      <h3>Timetable Verification</h3>
+
+      @if (checkingTimetable) {
+
+      <p>
+        Checking timetable...
+      </p>
+
+      } @else if (timetable; as result) {
+
+      <div class="timetable-box"
+           [class.conflict]="result.status === 'Conflict'"
+           [class.compatible]="result.status === 'Compatible'">
+
+        <strong>
+          {{ result.status }}
+        </strong>
+
+        <p>
+          {{ result.message }}
+        </p>
+
+      </div>
+
+      @if (result.status === 'Conflict') {
+
+      <div class="checkbox-field">
+
+        <input type="checkbox"
+               id="allowConflict"
+               [(ngModel)]="allowConflict" />
+
+        <label for="allowConflict">
+          Accept despite timetable conflict
+        </label>
+
+      </div>
+
+      @if (allowConflict) {
+
+      <label>Justification</label>
+
+      <textarea name="justification"
+                rows="3"
+                [(ngModel)]="justification"
+                placeholder="Explain your decision..."></textarea>
+
+      }
+
+      }
+
+      @if (result.status === 'Unknown') {
+
+      <p class="error-message">
+        Timetable data is incomplete.
+        This request cannot be accepted yet.
+      </p>
+
+      }
+
+      } @else {
+
+      <p class="error-message">
+        Timetable verification unavailable.
+      </p>
+
+      }
+
+      <div class="form-actions">
+
+        <button class="secondary-button"
+                (click)="closeReview()">
+          Close
+        </button>
+
+        <button class="danger-button"
+                (click)="rejectRequest(request.id)"
+                [disabled]="saving">
+          Reject
+        </button>
+
+        <button class="primary-button"
+                (click)="acceptRequest()"
+                [disabled]="!canAccept || saving">
+          Accept
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  }
+
+  <!-- COORDINATOR - REVIEW EXCHANGE -->
+  @if (selectedCycle; as cycle) {
+
+  <div class="modal-background">
+
+    <div class="modal">
+
+      <h2>Review Exchange</h2>
+
+      <p>
+        {{ cycle.requestIds.length }} students involved
+      </p>
+
+      <div class="review-details">
+
+        @for (requestId of cycle.requestIds; track requestId) {
+
+        <p>
+          {{ getRequestDescription(requestId) }}
+        </p>
+
+        }
+
+      </div>
+
+      <p class="info-message">
+        Group capacity and timetable constraints
+        will be checked by the backend.
+      </p>
+
+      <div class="checkbox-field">
+
+        <input type="checkbox"
+               id="allowCycleConflict"
+               [(ngModel)]="allowCycleConflict" />
+
+        <label for="allowCycleConflict">
+          Allow timetable conflicts
+        </label>
+
+      </div>
+
+      @if (allowCycleConflict) {
+
+      <label>Justification</label>
+
+      <textarea name="cycleJustification"
+                rows="3"
+                [(ngModel)]="cycleJustification"></textarea>
+
+      }
+
+      <div class="form-actions">
+
+        <button class="secondary-button"
+                (click)="selectedCycle = null">
+          Cancel
+        </button>
+
+        <button class="primary-button"
+                (click)="applyCycle()"
+                [disabled]="saving">
+          Apply Exchange
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  }
+
+</div>

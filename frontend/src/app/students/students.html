@@ -1,0 +1,247 @@
+<div class="students-page">
+
+  <div class="students-header">
+    <div>
+      <h1>Students</h1>
+      <p>Manage students and their virtual labels</p>
+    </div>
+
+    <div class="header-buttons">
+      <button type="button" class="manage-categories-button"
+              (click)="showCategoryManager = !showCategoryManager">
+        {{ showCategoryManager ? 'Hide Labels' : 'Manage Virtual Labels' }}
+      </button>
+      <button type="button" class="add-button" (click)="showAddForm = true">+ Add Student</button>
+    </div>
+  </div>
+
+  @if (errorMessage) {
+  <div class="feedback error-feedback" role="alert">
+    {{ errorMessage }}
+    <button type="button" (click)="errorMessage = ''" aria-label="Dismiss">×</button>
+  </div>
+  }
+  @if (successMessage) {
+  <div class="feedback success-feedback" role="status">
+    {{ successMessage }}
+    <button type="button" (click)="successMessage = ''" aria-label="Dismiss">×</button>
+  </div>
+  }
+
+  <!-- Le catalogue d'étiquettes est réservé au coordinateur (route + API). -->
+  @if (showCategoryManager) {
+  <section class="category-manager students-card">
+    <div class="list-header">
+      <div>
+        <h2>Virtual Labels</h2>
+        <p class="hint">Administrative labels; students cannot see them. They do not replace pedagogical groups.</p>
+      </div>
+      <span>{{ categories.length }} labels</span>
+    </div>
+
+    <form class="category-create-form" (ngSubmit)="createCategory()">
+      <div class="field">
+        <label for="category-name">Label name</label>
+        <input id="category-name" type="text" name="categoryName"
+               [(ngModel)]="newCategoryName" maxlength="50"
+               placeholder="e.g. B1, B2, External exemption, Reduced workload" required />
+      </div>
+      <div class="field">
+        <label for="category-description">Description (optional)</label>
+        <input id="category-description" type="text" name="categoryDescription"
+               [(ngModel)]="newCategoryDescription" maxlength="200"
+               placeholder="What does this label mean?" />
+      </div>
+      <button class="save-button" type="submit" [disabled]="busy || !newCategoryName.trim()">+ Create Label</button>
+    </form>
+
+    <ul class="category-list">
+      @for (category of categories; track category.id) {
+      <li class="category-item">
+        <div>
+          <span class="category-badge">{{ category.name }}</span>
+          <span class="category-count">{{ categoryStudentCount(category.id) }} students</span>
+          @if (category.description) {
+          <p class="category-description">{{ category.description }}</p>
+          }
+        </div>
+        <div class="category-buttons">
+          <button type="button" class="edit-button" (click)="editCategory(category)">Edit</button>
+          <button type="button" class="delete-button" [disabled]="busy || categoryStudentCount(category.id) > 0"
+                  [title]="categoryStudentCount(category.id) > 0 ? 'Remove this label from every student first' : 'Delete label'"
+                  (click)="deleteCategory(category)">
+            Delete
+          </button>
+        </div>
+      </li>
+      } @empty {
+      <li class="empty-list">No virtual labels yet. Create one above.</li>
+      }
+    </ul>
+  </section>
+  }
+
+  <div class="students-card">
+    <div class="list-header">
+      <h2>Students List</h2>
+      <span>{{ filteredStudents.length }} / {{ students.length }} students</span>
+    </div>
+
+    <form class="filters" (ngSubmit)="findUser()">
+      <input type="search" placeholder="Search students..." name="search"
+             [(ngModel)]="searchStudentName" (ngModelChange)="findUser()" aria-label="Search students" />
+
+      <select name="categoryFilter" [(ngModel)]="selectedCategoryFilter"
+              (ngModelChange)="findUser()" aria-label="Filter by virtual label">
+        <option [ngValue]="null">All virtual labels</option>
+        @for (category of categories; track category.id) {
+        <option [ngValue]="category.id">{{ category.name }}</option>
+        }
+      </select>
+      <button type="submit" class="search-button">Search</button>
+    </form>
+
+    <ul class="students-list">
+      @for (student of paginatedStudents; track student.id) {
+      <li class="student-item">
+        <div class="student-avatar">
+          {{ student.firstName.charAt(0) }}{{ student.lastName.charAt(0) }}
+        </div>
+
+        <div class="student-info">
+          <strong>{{ student.firstName }} {{ student.lastName }}</strong>
+          <p>Student number: {{ student.studentNumber }}</p>
+          <p>{{ student.email }}</p>
+          <div class="student-labels">
+            @for (category of categoriesFor(student.id); track category.id) {
+            <span class="category-badge" [title]="category.description || category.name">{{ category.name }}</span>
+            } @empty {
+            <span class="no-label">No virtual labels</span>
+            }
+          </div>
+        </div>
+
+        <div class="student-actions">
+          <button type="button" class="labels-button" (click)="openStudentCategories(student)">Labels</button>
+          <button type="button" class="edit-button" (click)="editStudent(student)">Edit</button>
+          <button type="button" class="delete-button" (click)="deleteStudent(student.id)">Delete</button>
+        </div>
+      </li>
+      } @empty {
+      <li class="empty-list">No students found</li>
+      }
+    </ul>
+
+    <div class="pagination">
+      <button type="button" (click)="previousPage()" [disabled]="currentPage === 1">Previous</button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <button type="button" (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+    </div>
+  </div>
+
+  <!-- Affecter plusieurs étiquettes à un étudiant. -->
+  @if (categoryStudent) {
+  <div class="modal-background">
+    <div class="student-modal" role="dialog" aria-modal="true" aria-label="Assign virtual labels">
+      <h2>Assign Virtual Labels</h2>
+      <p>{{ categoryStudent.firstName }} {{ categoryStudent.lastName }} ({{ categoryStudent.studentNumber }})</p>
+      <p class="hint">Select one or more labels. These are only visible to the coordinator.</p>
+
+      <div class="checkbox-list">
+        @for (category of categories; track category.id) {
+        <label class="checkbox-item">
+          <input type="checkbox" [checked]="isCategorySelected(category.id)"
+                 (change)="toggleCategorySelection(category.id, $any($event.target).checked)" />
+          <span>
+            <strong>{{ category.name }}</strong>
+            @if (category.description) {
+            <small>{{ category.description }}</small>
+            }
+          </span>
+        </label>
+        } @empty {
+        <p>No labels available. Create them using <strong>Manage Virtual Labels</strong>.</p>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-button" [disabled]="busy" (click)="categoryStudent = null">Cancel</button>
+        <button type="button" class="save-button" [disabled]="busy" (click)="saveStudentCategories()">
+          {{ busy ? 'Saving...' : 'Save Labels' }}
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Modifier une étiquette existante. -->
+  @if (editingCategory) {
+  <div class="modal-background">
+    <div class="student-modal" role="dialog" aria-modal="true" aria-label="Edit virtual label">
+      <h2>Edit Virtual Label</h2>
+      <form class="student-form" (ngSubmit)="updateCategory()">
+        <label for="edit-category-name">Name</label>
+        <input id="edit-category-name" type="text" name="editCategoryName"
+               [(ngModel)]="editingCategory.name" maxlength="50" required />
+        <label for="edit-category-description">Description (optional)</label>
+        <input id="edit-category-description" type="text" name="editCategoryDescription"
+               [(ngModel)]="editingCategory.description" maxlength="200" />
+        <div class="form-actions">
+          <button type="button" class="cancel-button" [disabled]="busy" (click)="editingCategory = null">Cancel</button>
+          <button type="submit" class="save-button" [disabled]="busy || !editingCategory.name.trim()">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  }
+
+  <!-- Add Student -->
+  @if (showAddForm) {
+  <div class="modal-background">
+    <div class="student-modal" role="dialog" aria-modal="true" aria-label="Add student">
+      <h2>Add Student</h2>
+      <p>Enter the student's information</p>
+
+      <form class="student-form" (ngSubmit)="addStudent()">
+        <label>Student Number</label>
+        <input type="text" placeholder="Student number" name="studentNumber" [(ngModel)]="studentNumber" required />
+        <label>First Name</label>
+        <input type="text" placeholder="First name" name="firstName" [(ngModel)]="firstName" required />
+        <label>Last Name</label>
+        <input type="text" placeholder="Last name" name="lastName" [(ngModel)]="lastName" required />
+        <label>Email</label>
+        <input type="email" placeholder="Email" name="email" [(ngModel)]="email" required />
+        <div class="form-actions">
+          <button type="button" class="cancel-button" [disabled]="busy" (click)="showAddForm = false">Cancel</button>
+          <button type="submit" class="save-button" [disabled]="busy">Add Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  }
+
+  <!-- Edit Student -->
+  @if (editingStudent) {
+  <div class="modal-background">
+    <div class="student-modal" role="dialog" aria-modal="true" aria-label="Edit student">
+      <h2>Edit Student</h2>
+      <p>Update the student's information</p>
+
+      <form class="student-form" (ngSubmit)="updateStudent()">
+        <label>Student Number</label>
+        <input type="text" name="editNumber" [(ngModel)]="editingStudent.studentNumber" required />
+        <label>First Name</label>
+        <input type="text" name="editFirstName" [(ngModel)]="editingStudent.firstName" required />
+        <label>Last Name</label>
+        <input type="text" name="editLastName" [(ngModel)]="editingStudent.lastName" required />
+        <label>Email</label>
+        <input type="email" name="editEmail" [(ngModel)]="editingStudent.email" required />
+        <div class="form-actions">
+          <button type="button" class="cancel-button" [disabled]="busy" (click)="editingStudent = null">Cancel</button>
+          <button type="submit" class="save-button" [disabled]="busy">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  }
+</div>

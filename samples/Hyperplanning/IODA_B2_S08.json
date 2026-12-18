@@ -1,0 +1,1070 @@
+{
+  "promotion": "IODA B2",
+  "week": 8,
+  "data": {
+    "ListeCours": [
+      {
+        "N": "10#1u8uoLRh2cwwOOztEKQFQDhen5Fzx4JD4LWM_L30-1g",
+        "G": 8,
+        "p": 121,
+        "d": 8,
+        "e": 3,
+        "co": "#64BF1F",
+        "nbE": 0,
+        "dom": "[8,10..14]",
+        "listeC": [
+          {
+            "G": 0,
+            "C": {
+              "L": "Bases de données I",
+              "N": "25#8GPzYyFCxBg3FW6rRb-02Rd547izllbSHJvuxdi4KZw",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "AHMEDI",
+                "N": "51#8-idGWB-no_3RratEwnMCmPnObwRdZ75W0LTrM8lG_0",
+                "P": 7,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1303",
+                "N": "51#x-Y6irne9HTMwgGZ7Y5lBuabyfbDFc8VKaqyMpZPkjU",
+                "P": 1754,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#Jo6rUt52GGDDORwWzKHkzW-y5jnrfS9m76AhmTmf0ZQ",
+        "G": 8,
+        "p": 112,
+        "d": 8,
+        "e": 3,
+        "co": "#64BF1F",
+        "nbE": 0,
+        "dom": "[8,10..14]",
+        "listeC": [
+          {
+            "G": 0,
+            "C": {
+              "L": "Bases de données I",
+              "N": "25#8GPzYyFCxBg3FW6rRb-02Rd547izllbSHJvuxdi4KZw",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "AHMEDI",
+                "N": "51#8-idGWB-no_3RratEwnMCmPnObwRdZ75W0LTrM8lG_0",
+                "P": 7,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1303",
+                "N": "51#x-Y6irne9HTMwgGZ7Y5lBuabyfbDFc8VKaqyMpZPkjU",
+                "P": 1754,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#s62mDVuGpmJUwOgygps57fb5aCNzcPrVwLIswPFU6tE",
+        "G": 8,
+        "p": 133,
+        "d": 8,
+        "e": 3,
+        "co": "#C1EF6C",
+        "nbE": 0,
+        "dom": "[8,10..14]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "1",
+                "N": "51#2yDkiTkccqi6Xxv-WT-1GpY5C9IdtRKpAqKT3Rz9eGQ",
+                "P": 1355,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "English for the Web",
+              "N": "25#KOKR54GHomFTzcFwrbvGm7wikN4TCR4RojbkEUPhn5I",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "SANCHEZ DOMINGUEZ",
+                "N": "51#AdZZzhL5Y2c6-8CVfMC085Z9oNKaCMNHqCpexD-VO_8",
+                "P": 1009,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "2106",
+                "N": "51#tCEnf1ZJWGCu2s1y5CONNdR0S5r7Ssgmn0E6ANqtvb8",
+                "P": 1759,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#W5AKBva0-8x8GT2jI51iNkIKV20-PRDw5TPzJfXJpKs",
+        "G": 8,
+        "p": 142,
+        "d": 8,
+        "e": 3,
+        "co": "#C1EF6C",
+        "nbE": 0,
+        "dom": "[8,10..14]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "2",
+                "N": "51#qmeiVpP6cKBRnKe-Bu4nziTH4NP_8ktgDdr_nhP4Ovw",
+                "P": 1390,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "English for the Web",
+              "N": "25#KOKR54GHomFTzcFwrbvGm7wikN4TCR4RojbkEUPhn5I",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "SANCHEZ DOMINGUEZ",
+                "N": "51#AdZZzhL5Y2c6-8CVfMC085Z9oNKaCMNHqCpexD-VO_8",
+                "P": 1009,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "2106",
+                "N": "51#tCEnf1ZJWGCu2s1y5CONNdR0S5r7Ssgmn0E6ANqtvb8",
+                "P": 1759,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#w9g1Y4ggEP_vccrhZfTuy677pVDQ2W1oblXekZvleEM",
+        "G": 8,
+        "p": 142,
+        "d": 8,
+        "e": 3,
+        "co": "#3EAE42",
+        "nbE": 0,
+        "dom": "[8,10..14]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "1",
+                "N": "51#2yDkiTkccqi6Xxv-WT-1GpY5C9IdtRKpAqKT3Rz9eGQ",
+                "P": 1355,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Algorithmique III",
+              "N": "25#3aSMC4UybyURhFqdaQm4ZRYk7xvvOKLatBRK_eSlBx8",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "PONCHAUT",
+                "N": "51#bO0WTBkhqVLbEujlC65_iltjAtPDoyKxGmchgwK0Ewc",
+                "P": 919,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1508",
+                "N": "51#6pyaCkxvJ7GtRATVbofktG2V_w0rIzXYaDuRxKWz4aA",
+                "P": 1756,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#VviIHrIOID810VeczL-n725v2PSHltlwl6hK41J-38U",
+        "G": 8,
+        "p": 133,
+        "d": 8,
+        "e": 3,
+        "co": "#3EAE42",
+        "nbE": 0,
+        "dom": "[8,10..14]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "2",
+                "N": "51#qmeiVpP6cKBRnKe-Bu4nziTH4NP_8ktgDdr_nhP4Ovw",
+                "P": 1390,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Algorithmique III",
+              "N": "25#3aSMC4UybyURhFqdaQm4ZRYk7xvvOKLatBRK_eSlBx8",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "PONCHAUT",
+                "N": "51#bO0WTBkhqVLbEujlC65_iltjAtPDoyKxGmchgwK0Ewc",
+                "P": 919,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1508",
+                "N": "51#6pyaCkxvJ7GtRATVbofktG2V_w0rIzXYaDuRxKWz4aA",
+                "P": 1756,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#dUTpYEPi6bGsLbd3tczYmM7AnQovy80TdjRyIs9efOQ",
+        "G": 8,
+        "p": 168,
+        "d": 8,
+        "e": 3,
+        "co": "#9E43CB",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "1",
+                "N": "51#2yDkiTkccqi6Xxv-WT-1GpY5C9IdtRKpAqKT3Rz9eGQ",
+                "P": 1355,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Dév. 2 : Plateforme.net",
+              "N": "25#z5txHXdJ18Zi_9t1L68sxIPcn7h9ebjdgucmqwEbMeI",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "MEDOL",
+                "N": "51#_De4RbFl8YzpCIZKmyeUp87p0yRJgcMcnvz5zl3R_is",
+                "P": 797,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1507",
+                "N": "51#l4sQfDyLPMZJgMnrQ5oUfhSzrB6PvGOCZdD0naMshrE",
+                "P": 1755,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#ZmIITIivjAD1U0sIhxYs8EestYOHxQbln8K8fsyQWnA",
+        "G": 8,
+        "p": 177,
+        "d": 8,
+        "e": 3,
+        "co": "#9E43CB",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "1",
+                "N": "51#2yDkiTkccqi6Xxv-WT-1GpY5C9IdtRKpAqKT3Rz9eGQ",
+                "P": 1355,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Dév. 2 : Plateforme.net",
+              "N": "25#z5txHXdJ18Zi_9t1L68sxIPcn7h9ebjdgucmqwEbMeI",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "MEDOL",
+                "N": "51#_De4RbFl8YzpCIZKmyeUp87p0yRJgcMcnvz5zl3R_is",
+                "P": 797,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1507",
+                "N": "51#l4sQfDyLPMZJgMnrQ5oUfhSzrB6PvGOCZdD0naMshrE",
+                "P": 1755,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#CjBJiSCDt-89zpNAGKxbukDYtb7rBKViHbym19TFiz4",
+        "G": 8,
+        "p": 168,
+        "d": 8,
+        "e": 3,
+        "co": "#9E43CB",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "2",
+                "N": "51#qmeiVpP6cKBRnKe-Bu4nziTH4NP_8ktgDdr_nhP4Ovw",
+                "P": 1390,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Dév. 2 : Plateforme.net",
+              "N": "25#z5txHXdJ18Zi_9t1L68sxIPcn7h9ebjdgucmqwEbMeI",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "PONCHAUT",
+                "N": "51#bO0WTBkhqVLbEujlC65_iltjAtPDoyKxGmchgwK0Ewc",
+                "P": 919,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1508",
+                "N": "51#6pyaCkxvJ7GtRATVbofktG2V_w0rIzXYaDuRxKWz4aA",
+                "P": 1756,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#QwzvemBF3MUYyCtXe81m4_XfiyPo0hmSERfBATKjP7U",
+        "G": 8,
+        "p": 177,
+        "d": 8,
+        "e": 3,
+        "co": "#9E43CB",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "2",
+                "N": "51#qmeiVpP6cKBRnKe-Bu4nziTH4NP_8ktgDdr_nhP4Ovw",
+                "P": 1390,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Dév. 2 : Plateforme.net",
+              "N": "25#z5txHXdJ18Zi_9t1L68sxIPcn7h9ebjdgucmqwEbMeI",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "PONCHAUT",
+                "N": "51#bO0WTBkhqVLbEujlC65_iltjAtPDoyKxGmchgwK0Ewc",
+                "P": 919,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1508",
+                "N": "51#6pyaCkxvJ7GtRATVbofktG2V_w0rIzXYaDuRxKWz4aA",
+                "P": 1756,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#CucH8cXtnLYszkiyhwB0wuf4tyObHrAXcq9WOeYBwyM",
+        "G": 8,
+        "p": 189,
+        "d": 8,
+        "e": 3,
+        "co": "#BBCB4A",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "1",
+                "N": "51#2yDkiTkccqi6Xxv-WT-1GpY5C9IdtRKpAqKT3Rz9eGQ",
+                "P": 1355,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Systèmes d'exploitation 3",
+              "N": "25#0QMoiF_lpzzKdMj7vTo_1Ixk0HOrj0ibELqeRBgB0ng",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "RIGGIO",
+                "N": "51#W_2joCH6T5lwc-NlCBF_4ibitgRGdsGpq8HliFP0rV4",
+                "P": 957,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1508",
+                "N": "51#6pyaCkxvJ7GtRATVbofktG2V_w0rIzXYaDuRxKWz4aA",
+                "P": 1756,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#sJdybwGjmpTsqZVOAqMcSeAbc8w6l4Dz_c-Vwnck76k",
+        "G": 8,
+        "p": 233,
+        "d": 8,
+        "e": 3,
+        "co": "#BBCB4A",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "1",
+                "N": "51#2yDkiTkccqi6Xxv-WT-1GpY5C9IdtRKpAqKT3Rz9eGQ",
+                "P": 1355,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Systèmes d'exploitation 3",
+              "N": "25#0QMoiF_lpzzKdMj7vTo_1Ixk0HOrj0ibELqeRBgB0ng",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "RIGGIO",
+                "N": "51#W_2joCH6T5lwc-NlCBF_4ibitgRGdsGpq8HliFP0rV4",
+                "P": 957,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "ULB - FORUM.I.2058",
+                "N": "51#lwj1Cq5i0MtPH7aCYNsj7OGZSjqgaw6Rm5o_xa87NGE",
+                "P": 1898,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#6i1tBAavfSpwcqtvdDI2AJo-r82tXHY10uvwfgQ9D-c",
+        "G": 8,
+        "p": 198,
+        "d": 8,
+        "e": 3,
+        "co": "#68DC0F",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "1",
+                "N": "51#2yDkiTkccqi6Xxv-WT-1GpY5C9IdtRKpAqKT3Rz9eGQ",
+                "P": 1355,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Programmation Web II",
+              "N": "25#wXJNO9GEpjCI6taRi2q-xVPRIN5necEc0OASIwvhQx0",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "RIGGIO",
+                "N": "51#W_2joCH6T5lwc-NlCBF_4ibitgRGdsGpq8HliFP0rV4",
+                "P": 957,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1508",
+                "N": "51#6pyaCkxvJ7GtRATVbofktG2V_w0rIzXYaDuRxKWz4aA",
+                "P": 1756,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#IJzjr5E1Bu48szYzn_RVA2FpIg5l3MOpGfCUW1o1yRw",
+        "G": 8,
+        "p": 224,
+        "d": 8,
+        "e": 3,
+        "co": "#BBCB4A",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "2",
+                "N": "51#qmeiVpP6cKBRnKe-Bu4nziTH4NP_8ktgDdr_nhP4Ovw",
+                "P": 1390,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Systèmes d'exploitation 3",
+              "N": "25#0QMoiF_lpzzKdMj7vTo_1Ixk0HOrj0ibELqeRBgB0ng",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "RIGGIO",
+                "N": "51#W_2joCH6T5lwc-NlCBF_4ibitgRGdsGpq8HliFP0rV4",
+                "P": 957,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "ULB - FORUM.I.2058",
+                "N": "51#lwj1Cq5i0MtPH7aCYNsj7OGZSjqgaw6Rm5o_xa87NGE",
+                "P": 1898,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#9Q2x7GeTBvTUhwe7cfvql8IbekhKDwHVb3e7ytf1QJM",
+        "G": 8,
+        "p": 245,
+        "d": 8,
+        "e": 3,
+        "co": "#17A98E",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "1",
+                "N": "51#2yDkiTkccqi6Xxv-WT-1GpY5C9IdtRKpAqKT3Rz9eGQ",
+                "P": 1355,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Techniques prés oral et écrite",
+              "N": "25#sTSj-x0MZjb1zA9cqZee0Db20cjbbolvcIpQPCJC3ek",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "FLAMENT",
+                "N": "51#fDNGBhJCyIcZk9jyBWlTsgZhZo47Puprtr3mn1tKW0U",
+                "P": 450,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1303",
+                "N": "51#x-Y6irne9HTMwgGZ7Y5lBuabyfbDFc8VKaqyMpZPkjU",
+                "P": 1754,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#uQuRjn3Ex9tawfa4pWI-foq1VGZ1wrosMzdbM7ntJJw",
+        "G": 8,
+        "p": 233,
+        "d": 8,
+        "e": 3,
+        "co": "#17A98E",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "2",
+                "N": "51#qmeiVpP6cKBRnKe-Bu4nziTH4NP_8ktgDdr_nhP4Ovw",
+                "P": 1390,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Techniques prés oral et écrite",
+              "N": "25#sTSj-x0MZjb1zA9cqZee0Db20cjbbolvcIpQPCJC3ek",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "FLAMENT",
+                "N": "51#fDNGBhJCyIcZk9jyBWlTsgZhZo47Puprtr3mn1tKW0U",
+                "P": 450,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1303",
+                "N": "51#x-Y6irne9HTMwgGZ7Y5lBuabyfbDFc8VKaqyMpZPkjU",
+                "P": 1754,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#1WCM3rWrKo5X-esNCZV089fc305Dp-F7fSWl56Mt9EE",
+        "G": 8,
+        "p": 245,
+        "d": 8,
+        "e": 3,
+        "co": "#BBCB4A",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "2",
+                "N": "51#qmeiVpP6cKBRnKe-Bu4nziTH4NP_8ktgDdr_nhP4Ovw",
+                "P": 1390,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Systèmes d'exploitation 3",
+              "N": "25#0QMoiF_lpzzKdMj7vTo_1Ixk0HOrj0ibELqeRBgB0ng",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "RIGGIO",
+                "N": "51#W_2joCH6T5lwc-NlCBF_4ibitgRGdsGpq8HliFP0rV4",
+                "P": 957,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1508",
+                "N": "51#6pyaCkxvJ7GtRATVbofktG2V_w0rIzXYaDuRxKWz4aA",
+                "P": 1756,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      },
+      {
+        "N": "10#Iic-09vdOSMTIqFJEFbUoE85REGxqKp_CC8AC-3a2sk",
+        "G": 8,
+        "p": 254,
+        "d": 8,
+        "e": 3,
+        "co": "#68DC0F",
+        "nbE": 0,
+        "dom": "[8..13]",
+        "listeC": [
+          {
+            "G": 14,
+            "C": [
+              {
+                "L": "2",
+                "N": "51#qmeiVpP6cKBRnKe-Bu4nziTH4NP_8ktgDdr_nhP4Ovw",
+                "P": 1390,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 0,
+            "C": {
+              "L": "Programmation Web II",
+              "N": "25#wXJNO9GEpjCI6taRi2q-xVPRIN5necEc0OASIwvhQx0",
+              "G": 0,
+              "p": true
+            }
+          },
+          {
+            "G": 1,
+            "C": [
+              {
+                "L": "RIGGIO",
+                "N": "51#W_2joCH6T5lwc-NlCBF_4ibitgRGdsGpq8HliFP0rV4",
+                "P": 957,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 3,
+            "C": [
+              {
+                "L": "1508",
+                "N": "51#6pyaCkxvJ7GtRATVbofktG2V_w0rIzXYaDuRxKWz4aA",
+                "P": 1756,
+                "p": true
+              }
+            ]
+          },
+          {
+            "G": 5,
+            "C": {}
+          }
+        ],
+        "avecVisio": false
+      }
+    ],
+    "ListeAnnulationsCours": [],
+    "OrdreContenuDuCours": [
+      13,
+      12,
+      14,
+      15,
+      0,
+      1,
+      3,
+      5,
+      22
+    ],
+    "disponibilites": {
+      "Indispos": {
+        "_T": 26,
+        "V": "[]"
+      },
+      "IndisposP": {
+        "_T": 26,
+        "V": "[]"
+      }
+    }
+  }
+}

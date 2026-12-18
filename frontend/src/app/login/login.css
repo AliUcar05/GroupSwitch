@@ -1,0 +1,79 @@
+/* Page Login */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+  /* Formulaire Login */
+  .login-page .form-group {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Titre Group Switch */
+  .login-page .title {
+    color: var(--primary-color);
+    text-align: center;
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 5px;
+  }
+
+  /* Sous-titre HELB */
+  .login-page .subtitle {
+    color: var(--secondary-color);
+    text-align: center;
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 30px;
+  }
+
+/* Show Password */
+.show-password {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--black);
+  cursor: pointer;
+}
+
+  /* Checkbox */
+  .show-password input {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+  }
+
+/* Bouton Login */
+.login-page input[type="submit"] {
+  margin-top: 5px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .login-page {
+    padding: 15px;
+  }
+
+    .login-page .form-group {
+      padding: 25px;
+    }
+
+    .login-page .title {
+      font-size: 28px;
+    }
+
+    .login-page .subtitle {
+      font-size: 16px;
+    }
+}

@@ -1,0 +1,121 @@
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 25px;
+  background-color: var(--white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo GroupSwitch */
+.navbar-title {
+  color: var(--primary-color);
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Liens */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+  .navbar-links a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 6px;
+  }
+
+    /* Survol */
+    .navbar-links a:hover {
+      background-color: var(--background-color);
+    }
+
+    /* Onglet actif */
+    .navbar-links a.active {
+      color: var(--secondary-color);
+      background-color: #f3e8f5;
+    }
+
+/* Utilisateur */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Déconnexion */
+.logout-button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  cursor: pointer;
+}
+
+  .logout-button:hover {
+    background-color: var(--secondary-color);
+  }
+
+.notifications-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.notification-badge {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Responsive */
+@media (max-width: 1050px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}
+
+/* Account settings link */
+.navbar-user .change-password-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+  /* Survol */
+  .navbar-user .change-password-link:hover {
+    background-color: var(--background-color);
+  }
+
+  /* Onglet actif */
+  .navbar-user .change-password-link.active {
+    color: var(--secondary-color);
+    background-color: #f3e8f5;
+  }

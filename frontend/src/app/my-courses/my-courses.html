@@ -1,0 +1,119 @@
+<div class="courses-page">
+
+  <div class="courses-header">
+    <div>
+      <h1>My Courses</h1>
+      <p>Manage the courses you are attending</p>
+    </div>
+
+    @if (isStudent) {
+    <button class="add-button" (click)="openAddForm()" [disabled]="loading || !!errorMessage">+ Add Course</button>
+    }
+  </div>
+
+  <div class="courses-card">
+
+    <div class="list-header">
+      <h2>My Enrolled Courses</h2>
+      <span>{{ studentActivities.length }} courses</span>
+    </div>
+
+    @if (loading) {
+
+    <p class="message">Loading courses...</p>
+
+    } @else if (errorMessage) {
+
+    <p class="error-message">{{ errorMessage }}</p>
+
+    } @else {
+
+    <div class="courses-search">
+      <input type="search" placeholder="Search courses..." name="searchCourse" [(ngModel)]="searchCourse" />
+    </div>
+
+    <ul class="courses-list">
+
+      @for (course of filteredStudentActivities; track course.id) {
+
+      <li class="course-item">
+
+        <div class="course-icon">
+          {{ getActivityName(course.activityId).charAt(0) }}
+        </div>
+
+        <div class="course-info">
+
+          <div class="course-title">
+            <strong>{{ getActivityName(course.activityId) }}</strong>
+            <span class="block-badge">{{ getBlockName(course.activityId) }}</span>
+          </div>
+
+          <p>Study Block: {{ getBlockName(course.activityId) }}</p>
+
+        </div>
+
+        <div class="course-actions">
+          <button class="delete-button" (click)="deleteCourse(course.id)">Remove</button>
+        </div>
+
+      </li>
+
+      } @empty {
+      <li class="empty-list">No courses found</li>
+      }
+
+    </ul>
+
+    }
+
+  </div>
+
+  <!-- ADD COURSE -->
+  @if (isStudent && showAddForm) {
+
+  <div class="modal-background">
+    <div class="course-modal">
+
+      <h2>Add Course</h2>
+      <p>Select the course you are attending</p>
+
+      <form class="course-form" (ngSubmit)="addCourse()">
+
+        <label>Study Block</label>
+        <select name="selectedBlockId" [(ngModel)]="selectedBlockId" (ngModelChange)="selectedActivityId = 0" required>
+          <option [ngValue]="0" disabled>Select a study block</option>
+
+          @for (block of studyBlocks; track block.id) {
+          <option [ngValue]="block.id">{{ block.name }}</option>
+          }
+
+        </select>
+
+        <label>Course</label>
+        <select name="selectedActivityId" [(ngModel)]="selectedActivityId" [disabled]="selectedBlockId === 0" required>
+          <option [ngValue]="0" disabled>Select a course</option>
+
+          @for (activity of availableActivities; track activity.id) {
+          <option [ngValue]="activity.id">{{ activity.name }}</option>
+          }
+
+        </select>
+
+        @if (selectedBlockId !== 0 && availableActivities.length === 0) {
+        <p class="info-message">No additional courses available for this study block.</p>
+        }
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="showAddForm = false">Cancel</button>
+          <button type="submit" class="save-button" [disabled]="saving || selectedActivityId === 0">{{ saving ? 'Saving...' : 'Add Course' }}</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  }
+
+</div>

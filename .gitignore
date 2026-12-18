@@ -1,0 +1,32 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET
+bin/
+obj/
+TestResults/
+
+# Angular
+node_modules/
+.angular/
+dist/
+coverage/
+
+# Base de données SQLite
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+
+# Secrets
+.env
+.env.*
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# Archives
+*.zip
