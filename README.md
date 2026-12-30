@@ -320,7 +320,23 @@ dotnet run --project .\GroupSwitch --launch-profile https
 
 Cette option est réservée à l’environnement `Development`. Elle utilise l’ensemble de la période sélectionnée pour les conflits et les préférences horaires. Fermer ce terminal après la démonstration pour retrouver les paramètres habituels. Les opérations de validation enregistrent réellement les changements dans la base.
 
-Dans **Groups → Manage Blocks**, créer le bloc concerné et ses groupes avant de synchroniser. Pour la promotion `IODA B2` de la semaine 8, prévoir `IODA B2 - G1` et `IODA B2 - G2`. Le CSV d’exemple fournit uniquement le premier de ces deux groupes. Dans **Hyperplanning**, sélectionner la promotion et saisir 8 dans les deux champs de semaine. Vérifier la fin de la synchronisation pour chaque bloc du programme de l’étudiant. Les inscriptions doivent correspondre aux activités récupérées. Les intitulés fictifs des CSV servent à tester les imports.
+### Reproduire un conflit entre les blocs B1 et B2
+
+Dans **Groups → Manage Blocks**, créer les blocs `IODA B1` et `IODA B2` s’ils sont absents. Après l’import des six CSV de la section 6, compléter les groupes dans **Groups**. Le bloc B1 doit contenir `IODA B1 - G1` à `IODA B1 - G4` et le bloc B2 doit contenir `IODA B2 - G1` et `IODA B2 - G2`. Dans **Hyperplanning**, saisir 8 dans les deux champs de semaine et synchroniser chaque bloc à tour de rôle. Vérifier les deux lignes dans **Imported Weeks**.
+
+Les CSV utilisent des intitulés fictifs pour illustrer l’import. Ils n’ont aucune séance dans l’horaire de la HELB. Pour cet essai, utiliser la semaine passée configurée ci-dessus et les cours issus de la synchronisation.
+
+1. Se connecter avec le compte étudiant `demo.lea`. Dans **My Courses**, retirer les deux inscriptions fictives avec **Remove**, puis ajouter **Mathématiques générales** en B1 et **Algorithmique III** en B2 avec **Add Course**.
+2. Dans **Change Requests**, demander le passage du G1 au G2 en **B2** et saisir un motif. L’affectation en B1 reste le G1.
+3. Avec le compte coordinateur, ouvrir la demande avec **Review**. Dans l’horaire récupéré pour le mercredi 4 novembre 2026, les deux cours se chevauchent de 13 h 15 à 15 h 15. Le résultat attendu est `Conflict` si les séances publiées sont inchangées.
+
+### Tester un échange à trois en B1
+
+Après avoir refusé la demande B2 de cet exemple, déplacer Léa du G1 au G3 en B1 avec **Move**. Pour `demo.emma` et `demo.lucas`, remplacer le cours fictif par **Mathématiques générales** en B1. Avec les trois comptes étudiants, demander respectivement le passage d’Emma du G1 au G2, de Lucas du G2 au G3 et de Léa du G3 au G1. Laisser les trois demandes en attente.
+
+Dans **Change Requests → 3+ Student Exchanges**, sélectionner **IODA B1**, examiner la proposition et la valider. Vérifier les trois nouvelles affectations et le maintien de Léa dans le G1 de B2.
+
+### Exemple hors ligne
 
 Le fichier `samples/Hyperplanning/IODA_B2_S08.json` est une capture pour tester la lecture des données hors ligne. La synchronisation de l’interface interroge le site de la HELB. Une semaine absente ou un cours sans séance reste signalé par `Unknown`.
 

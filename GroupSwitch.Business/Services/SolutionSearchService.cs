@@ -245,7 +245,9 @@ namespace GroupSwitch.Business.Services
 
             var timezone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Brussels");
             var today = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, timezone).Date;
-            var from = today > _options.FromDate.Date ? today : _options.FromDate.Date;
+            var from = !_options.IncludePastSessions && today > _options.FromDate.Date
+                ? today
+                : _options.FromDate.Date;
             var until = _options.UntilExclusive.Date;
             if (from >= until)
                 return (null, "Timetable verification period has already ended.");

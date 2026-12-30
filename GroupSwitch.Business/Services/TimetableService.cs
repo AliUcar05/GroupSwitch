@@ -156,7 +156,7 @@ namespace GroupSwitch.Business.Services
                 .ConvertTime(_clock.GetUtcNow(), tz)
                 .Date;
 
-            var from = localToday > _options.FromDate.Date
+            var from = !_options.IncludePastSessions && localToday > _options.FromDate.Date
                 ? localToday
                 : _options.FromDate.Date;
 

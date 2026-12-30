@@ -88,10 +88,17 @@ builder.Services.AddScoped<ISolutionSearchService, SolutionSearchService>();
 // HYPERPLANNING
 // ========================================
 
-builder.Services.AddSingleton(
-    builder.Configuration.GetSection("Hyperplanning")
-        .Get<HyperplanningOptions>()
-    ?? new HyperplanningOptions());
+var hyperplanning = builder.Configuration.GetSection("Hyperplanning")
+    .Get<HyperplanningOptions>() ?? new HyperplanningOptions();
+
+// Rejouer une période passée uniquement lors d’une démonstration locale.
+if (hyperplanning.IncludePastSessions && !builder.Environment.IsDevelopment())
+    throw new InvalidOperationException("Historical timetable mode requires Development.");
+
+if (hyperplanning.IncludePastSessions)
+    Console.WriteLine($"Historical timetable mode: {hyperplanning.FromDate:d} to {hyperplanning.UntilExclusive:d} (exclusive).");
+
+builder.Services.AddSingleton(hyperplanning);
 
 builder.Services.AddSingleton<HyperplanningParser>();
 
