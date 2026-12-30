@@ -6,6 +6,52 @@ Les changements tiennent compte de la capacité des groupes et des horaires réc
 
 Le projet est composé d'un **frontend Angular** et d'une **API REST ASP.NET Core**, exécutés séparément.
 
+## Aperçu de l’application
+
+Le tableau de bord du coordinateur affiche les effectifs et les demandes en attente. Les captures présentent des données fictives.
+
+![Tableau de bord du coordinateur avec 21 étudiants, 10 groupes et 4 demandes en attente](docs/images/accueil.png)
+
+<details>
+<summary>Suivre une demande de changement du G1 vers le G2</summary>
+
+### Demande de l’étudiant
+
+Adam travaille le lundi matin. Il demande à rejoindre le groupe 2 du bloc IODA B2. Sa demande reste en attente pendant l’examen du dossier.
+
+![Demande de changement de groupe en attente dans l’espace étudiant](docs/images/demande.png)
+
+### Horaire du groupe demandé
+
+Le cours de bases de données du G2 a lieu le mercredi 4 novembre de 14 h à 16 h. Le lundi matin est libre.
+
+![Horaire du groupe IODA B2 G2 pour la semaine du 2 novembre 2026](docs/images/horaire.png)
+
+### Vérification par le coordinateur
+
+Adam suit aussi un cours de programmation en B1 le mercredi de 15 h à 17 h. GroupSwitch signale au coordinateur que les deux cours se chevauchent de **15 h à 16 h**.
+
+![Conflit entre bases de données et programmation lors de l’examen de la demande](docs/images/conflit.png)
+
+</details>
+
+<details>
+<summary>Voir les effectifs et les échanges entre groupes</summary>
+
+### Répartition des étudiants
+
+Le coordinateur peut comparer les effectifs avec les capacités et exporter les listes en CSV ou en PDF.
+
+![Effectifs des groupes IODA B3 et options d’export](docs/images/groupes.png)
+
+### Échange proposé en B1
+
+Emma souhaite passer du G1 au G2, Lucas du G2 au G3 et Lea du G3 au G1. Si le coordinateur valide ces trois demandes ensemble, chaque groupe garde le même effectif.
+
+![Proposition d’échange entre Emma, Lucas et Lea](docs/images/echange.png)
+
+</details>
+
 ## 1. Technologies et outils
 
 | Composant | Technologies | Utilisation |
@@ -60,7 +106,7 @@ Les contrôleurs reçoivent les requêtes HTTP et délèguent le traitement aux 
 ### Prérequis
 
 - **SDK .NET 8** ;
-- **Node.js et npm** dans une version compatible avec Angular 22 ;
+- **Node.js 24** (à partir de 24.15.0) et **npm** pour Angular 22 ;
 - **Git** pour récupérer le projet ;
 - **Chromium via Playwright** pour la synchronisation Hyperplanning ;
 - une **clé API Groq** pour utiliser l'analyse IA.
@@ -259,6 +305,25 @@ Le service `TimetableService` calcule ensuite les chevauchements **en C#**, sur 
 
 Une compatibilité inconnue n'est pas considérée comme un horaire libre : le déplacement peut être bloqué afin d'éviter de valider un changement sans données suffisantes. Les paramètres de connexion, l'année académique et la période de vérification figurent dans les sections `Hyperplanning` et `HyperplanningBrowser` de `GroupSwitch/appsettings.json`.
 
+### Vérifier une semaine passée en développement
+
+La configuration par défaut couvre la période du 2 novembre au 20 décembre 2026 inclus. La vérification commence au plus tôt à la date du jour à Bruxelles. Après le 20 décembre, le résultat est donc `Unknown`. L’API et l’interface acceptent les semaines 1 à 14 de cette année académique.
+
+Pour rejouer la semaine 8 du 2 au 8 novembre sur une base de démonstration, arrêter l’API puis exécuter cette commande à la racine de la solution dans une nouvelle fenêtre PowerShell.
+
+```powershell
+$env:Hyperplanning__IncludePastSessions = "true"
+$env:Hyperplanning__FromDate = "2026-11-02"
+$env:Hyperplanning__UntilExclusive = "2026-11-09"
+dotnet run --project .\GroupSwitch --launch-profile https
+```
+
+Cette option est réservée à l’environnement `Development`. Elle utilise l’ensemble de la période sélectionnée pour les conflits et les préférences horaires. Fermer ce terminal après la démonstration pour retrouver les paramètres habituels. Les opérations de validation enregistrent réellement les changements dans la base.
+
+Dans **Groups → Manage Blocks**, créer le bloc concerné et ses groupes avant de synchroniser. Pour la promotion `IODA B2` de la semaine 8, prévoir `IODA B2 - G1` et `IODA B2 - G2`. Le CSV d’exemple fournit uniquement le premier de ces deux groupes. Dans **Hyperplanning**, sélectionner la promotion et saisir 8 dans les deux champs de semaine. Vérifier la fin de la synchronisation pour chaque bloc du programme de l’étudiant. Les inscriptions doivent correspondre aux activités récupérées. Les intitulés fictifs des CSV servent à tester les imports.
+
+Le fichier `samples/Hyperplanning/IODA_B2_S08.json` est une capture pour tester la lecture des données hors ligne. La synchronisation de l’interface interroge le site de la HELB. Une semaine absente ou un cours sans séance reste signalé par `Unknown`.
+
 ## 8. Intelligence artificielle : Groq
 
 L'IA intervient dans l'**analyse des motifs** des demandes et l'**aide à la recherche de solutions**. L'appel au modèle est effectué par le backend dans `GroqAiAnalysisService`, avec le modèle configuré dans `Groq:Model` (`openai/gpt-oss-20b` par défaut).
@@ -344,7 +409,18 @@ Ils couvrent les principales règles métier : unicité et capacité des affecta
 
 Des tests de sécurité vérifient également les accès sans authentification, les restrictions de rôle, les JWT invalides ou expirés et les notifications SignalR destinées aux utilisateurs autorisés.
 
-**Dernier résultat validé : 100 tests réussis, aucun échec.**
+Les **100 tests xUnit** ont réussi, dont 18 tests d’autorisation JWT, 8 tests de sécurité SignalR et 3 tests de routage des notifications. Les tests de Groq utilisent des réponses simulées.
+
+Une fois les dépendances installées, exécuter les vérifications Angular depuis la racine du dépôt.
+
+```powershell
+Set-Location .\frontend
+npm test -- --watch=false
+npm run build
+Set-Location ..
+```
+
+Les **12 tests Angular** ont réussi. La compilation de production aboutit avec des avertissements de taille sur le chargement initial et certaines feuilles de style.
 
 ## 13. Choix d'implémentation
 
